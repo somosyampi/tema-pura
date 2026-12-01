@@ -49,7 +49,7 @@ uso; este arquivo, como trabalhar no tema.
 8. **Ícone novo** entra em `src/icons.tsx` e, quando aparece numa opção do editor, também em `public/icons/`,
    com o mesmo desenho.
 9. **Fonte nova** vem do Google Fonts só em `woff2`, nos subconjuntos `latin` e `latin-ext`, com a licença no
-   README. A que entra no primeiro carregamento por padrão vai no `PRELOAD` do `src/index.tsx`.
+   README, e entra no `FONTS` do `src/index.tsx`, que pré-carrega a dos títulos e a do texto escolhidas.
 
 ## Antes de dar por pronto
 

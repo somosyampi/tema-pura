@@ -6,7 +6,12 @@ import { Page, PageSections } from './page'
 
 const css = fonts + theme
 
-const PRELOAD = ['nunito-latin', 'fraunces-latin'].map((font) => `</_yampi/tema/fonts/${font}.woff2>; rel=preload; as=font; type="font/woff2"; crossorigin`).join(', ')
+const FONTS: Record<string, string> = { '"Fraunces"': 'fraunces-latin', '"Nunito"': 'nunito-latin', '"DM Sans"': 'dm-sans-latin' }
+
+const preload = (settings: Model['settings']) =>
+  [...new Set([settings.font_heading, settings.font_body].map((stack) => FONTS[String(stack).split(',')[0]]).filter(Boolean))]
+    .map((font) => `</_yampi/tema/fonts/${font}.woff2>; rel=preload; as=font; type="font/woff2"; crossorigin`)
+    .join(', ')
 
 export default {
   async fetch(request) {
@@ -17,6 +22,7 @@ export default {
     const model = await request.json<Model>()
     if (pathname === '/render-section') return new Response(await renderToReadableStream(<PageSections model={model} />), { headers: { 'content-type': 'text/html; charset=utf-8' } })
     const stream = await renderToReadableStream(<Page model={model} />)
-    return new Response(stream, { headers: { 'content-type': 'text/html; charset=utf-8', link: PRELOAD } })
+    const link = preload(model.settings)
+    return new Response(stream, { headers: { 'content-type': 'text/html; charset=utf-8', ...(link ? { link } : {}) } })
   },
 } satisfies ExportedHandler
