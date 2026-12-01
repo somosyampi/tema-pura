@@ -15,7 +15,8 @@ export const ThemeSettings = createContext<Settings>({})
 
 type Card = CardProduct & { brand?: { data?: { name?: string } } }
 
-const sizesFor = (columns: number, mobile: number) => `(min-width: 1100px) ${Math.round(1320 / columns)}px, (min-width: 700px) ${Math.round(96 / Math.min(columns, 4))}vw, ${Math.round(92 / mobile)}vw`
+const sizesFor = (columns: number, mobile: number, rail: boolean) =>
+  rail ? `(min-width: 1100px) ${Math.round(1320 / columns)}px, (min-width: 700px) 38vw, 56vw` : `(min-width: 1100px) ${Math.round(1320 / columns)}px, (min-width: 700px) ${Math.round(96 / Math.min(columns, 4))}vw, ${Math.round(92 / mobile)}vw`
 
 export function ProductCard({ product, sizes, eager = false }: { product: Card; sizes: string; eager?: boolean }) {
   const settings = use(ThemeSettings)
@@ -49,7 +50,7 @@ export function ProductCard({ product, sizes, eager = false }: { product: Card; 
 type ProductsProps = { products: CardProduct[]; columns?: number; mobile?: number; layout?: string; eager?: number; label?: string }
 
 export function Products({ products, columns = 4, mobile = 2, layout = 'grid', eager = 0, label }: ProductsProps) {
-  const sizes = sizesFor(columns, mobile)
+  const sizes = sizesFor(columns, mobile, layout === 'carousel')
 
   return (
     <ul className={layout === 'carousel' ? 'grid rail' : 'grid'} aria-label={label} style={{ '--cols': columns, '--cols-tablet': Math.min(columns, 4), '--cols-mobile': mobile } as CSSProperties}>
