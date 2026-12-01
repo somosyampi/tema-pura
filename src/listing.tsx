@@ -35,7 +35,7 @@ export function ListingView({ store, listing, settings, empty, after }: Props) {
   const parent = found?.parent ?? found?.category
   const siblings = settings.show_subcategories ? (parent?.children?.data ?? []) : []
   const sorts: [Sort | undefined, string][] = [[undefined, 'Destaques'], ...SORT_KEYS.filter((sort) => settings[`sort_${sort}`] !== false).map((sort): [Sort, string] => [sort, SORTS[sort]])]
-  const current = sorts.find(([sort]) => sort === state.sort_by) ?? sorts[0]
+  const current = (state.sort_by && SORTS[state.sort_by]) || 'Destaques'
   const shown = filters === 'hidden' ? [] : facets
   const filtering = Object.values(state.filters ?? {}).flat().length
   const sidebar = shown.length > 0 && filters === 'sidebar'
@@ -73,7 +73,7 @@ export function ListingView({ store, listing, settings, empty, after }: Props) {
         )}
         <details className="sort">
           <summary>
-            <span className="note">Ordenar por</span> {current[1]}
+            <span className="note">Ordenar por</span> {current}
             <Icon name="chevron" />
           </summary>
           <ul>
