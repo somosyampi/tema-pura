@@ -22,45 +22,46 @@
           "label": "Centro"
         }
       ],
-      "default": "center"
+      "default": "left"
     },
     {
       "id": "show_breadcrumbs",
       "type": "boolean",
       "label": "Trilha de navegação",
-      "group": "Topo",
-      "default": true
+      "default": true,
+      "group": "Topo"
     },
     {
       "id": "show_count",
       "type": "boolean",
       "label": "Quantidade de produtos",
-      "group": "Topo",
-      "default": true
+      "default": true,
+      "group": "Topo"
     },
     {
       "id": "show_subcategories",
       "type": "boolean",
       "label": "Atalhos para as subcategorias",
-      "group": "Topo",
       "default": true,
+      "group": "Topo",
       "help": "Nas páginas de categoria que têm subcategorias."
     },
     {
       "id": "columns",
       "type": "number",
       "label": "Produtos por linha no computador",
-      "group": "Produtos",
+      "group": "Layout",
       "min": 2,
       "max": 5,
       "step": 1,
-      "default": 3
+      "default": 4,
+      "help": "Com os filtros na lateral, no máximo 3."
     },
     {
       "id": "columns_mobile",
       "type": "number",
-      "label": "Produtos por linha no celular",
-      "group": "Produtos",
+      "label": "Colunas no celular",
+      "group": "Layout",
       "min": 1,
       "max": 2,
       "step": 1,
@@ -93,43 +94,43 @@
       "id": "sort_best_sellers",
       "type": "boolean",
       "label": "Mais vendidos",
-      "group": "Ordenações",
-      "default": true
+      "default": true,
+      "group": "Ordenações"
     },
     {
       "id": "sort_newest",
       "type": "boolean",
       "label": "Novidades",
-      "group": "Ordenações",
-      "default": true
+      "default": true,
+      "group": "Ordenações"
     },
     {
       "id": "sort_rating",
       "type": "boolean",
       "label": "Melhor avaliação",
-      "group": "Ordenações",
-      "default": true
+      "default": true,
+      "group": "Ordenações"
     },
     {
       "id": "sort_lowest_price",
       "type": "boolean",
       "label": "Menor preço",
-      "group": "Ordenações",
-      "default": true
+      "default": true,
+      "group": "Ordenações"
     },
     {
       "id": "sort_highest_price",
       "type": "boolean",
       "label": "Maior preço",
-      "group": "Ordenações",
-      "default": true
+      "default": true,
+      "group": "Ordenações"
     },
     {
       "id": "show_description",
       "type": "boolean",
       "label": "Descrição da categoria ou coleção",
-      "group": "Descrição",
       "default": true,
+      "group": "Descrição",
       "help": "No fim da primeira página."
     }
   ]

@@ -11,8 +11,8 @@
       "type": "text",
       "label": "Título",
       "group": "Topo",
-      "default": "Resultados para “{busca}”",
-      "help": "{busca} vira o termo buscado."
+      "help": "{busca} vira o termo buscado.",
+      "default": "Resultados para “{busca}”"
     },
     {
       "id": "title_align",
@@ -30,37 +30,38 @@
           "label": "Centro"
         }
       ],
-      "default": "center"
+      "default": "left"
     },
     {
       "id": "show_breadcrumbs",
       "type": "boolean",
       "label": "Trilha de navegação",
-      "group": "Topo",
-      "default": true
+      "default": true,
+      "group": "Topo"
     },
     {
       "id": "show_count",
       "type": "boolean",
       "label": "Quantidade de produtos",
-      "group": "Topo",
-      "default": true
+      "default": true,
+      "group": "Topo"
     },
     {
       "id": "columns",
       "type": "number",
       "label": "Produtos por linha no computador",
-      "group": "Produtos",
+      "group": "Layout",
       "min": 2,
       "max": 5,
       "step": 1,
-      "default": 3
+      "default": 4,
+      "help": "Com os filtros na lateral, no máximo 3."
     },
     {
       "id": "columns_mobile",
       "type": "number",
-      "label": "Produtos por linha no celular",
-      "group": "Produtos",
+      "label": "Colunas no celular",
+      "group": "Layout",
       "min": 1,
       "max": 2,
       "step": 1,
@@ -93,50 +94,50 @@
       "id": "sort_best_sellers",
       "type": "boolean",
       "label": "Mais vendidos",
-      "group": "Ordenações",
-      "default": true
+      "default": true,
+      "group": "Ordenações"
     },
     {
       "id": "sort_newest",
       "type": "boolean",
       "label": "Novidades",
-      "group": "Ordenações",
-      "default": true
+      "default": true,
+      "group": "Ordenações"
     },
     {
       "id": "sort_rating",
       "type": "boolean",
       "label": "Melhor avaliação",
-      "group": "Ordenações",
-      "default": true
+      "default": true,
+      "group": "Ordenações"
     },
     {
       "id": "sort_lowest_price",
       "type": "boolean",
       "label": "Menor preço",
-      "group": "Ordenações",
-      "default": true
+      "default": true,
+      "group": "Ordenações"
     },
     {
       "id": "sort_highest_price",
       "type": "boolean",
       "label": "Maior preço",
-      "group": "Ordenações",
-      "default": true
+      "default": true,
+      "group": "Ordenações"
     },
     {
       "id": "empty_text",
       "type": "text",
       "label": "Mensagem",
       "group": "Sem resultados",
-      "default": "Nenhuma peça encontrada para “{busca}”."
+      "default": "Nenhum produto encontrado para “{busca}”."
     },
     {
       "id": "show_popular",
       "type": "boolean",
       "label": "Sugerir os mais buscados",
-      "group": "Sem resultados",
       "default": true,
+      "group": "Sem resultados",
       "help": "Os termos mais buscados da loja, também na busca curta demais."
     },
     {
