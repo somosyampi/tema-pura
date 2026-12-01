@@ -1584,6 +1584,10 @@ body:not(:has(.home)) .notice[data-only-home] {
   right: 18px;
 }
 
+[data-cards='boxed'] .quick-buy {
+  background: var(--surface);
+}
+
 [data-cards='boxed'] .card-media,
 [data-cards='outline'] .card-media {
   border-radius: calc(var(--r) - 6px);
