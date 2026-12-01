@@ -1,0 +1,175 @@
+{
+  "name": "Benefícios",
+  "icon": "medal",
+  "pages": [
+    "home",
+    "product",
+    "listing",
+    "search",
+    "page"
+  ],
+  "groups": [
+    "footer"
+  ],
+  "settings": [
+    {
+      "id": "items",
+      "type": "list",
+      "label": "Itens",
+      "max": 6,
+      "fields": [
+        {
+          "id": "icon",
+          "type": "select",
+          "label": "Ícone",
+          "display": "images",
+          "options": [
+            {
+              "value": "truck",
+              "label": "Frete / Entrega",
+              "image": "/icons/truck.svg"
+            },
+            {
+              "value": "card",
+              "label": "Cartão",
+              "image": "/icons/card.svg"
+            },
+            {
+              "value": "pix",
+              "label": "Pix",
+              "image": "/icons/pix.svg"
+            },
+            {
+              "value": "gift",
+              "label": "Presente / Brinde",
+              "image": "/icons/gift.svg"
+            },
+            {
+              "value": "lock",
+              "label": "Segurança",
+              "image": "/icons/lock.svg"
+            },
+            {
+              "value": "chat",
+              "label": "Atendimento",
+              "image": "/icons/chat.svg"
+            },
+            {
+              "value": "clock",
+              "label": "Prazo",
+              "image": "/icons/clock.svg"
+            },
+            {
+              "value": "recycle",
+              "label": "Troca / Reciclável",
+              "image": "/icons/recycle.svg"
+            },
+            {
+              "value": "star",
+              "label": "Qualidade",
+              "image": "/icons/star.svg"
+            },
+            {
+              "value": "shield",
+              "label": "Proteção",
+              "image": "/icons/shield.svg"
+            },
+            {
+              "value": "box",
+              "label": "Embalagem",
+              "image": "/icons/box.svg"
+            },
+            {
+              "value": "heart",
+              "label": "Cuidado",
+              "image": "/icons/heart.svg"
+            },
+            {
+              "value": "leaf",
+              "label": "Vegano / Natural",
+              "image": "/icons/leaf.svg"
+            }
+          ],
+          "default": "truck"
+        },
+        {
+          "id": "title",
+          "type": "text",
+          "label": "Título"
+        },
+        {
+          "id": "text",
+          "type": "text",
+          "label": "Texto"
+        }
+      ],
+      "default": [
+        {
+          "icon": "truck",
+          "title": "Envio para todo o Brasil",
+          "text": "Acompanhe o pedido até a sua casa"
+        },
+        {
+          "icon": "card",
+          "title": "Parcele suas compras",
+          "text": "No cartão de crédito"
+        },
+        {
+          "icon": "pix",
+          "title": "Pague com Pix",
+          "text": "Aprovação na hora"
+        },
+        {
+          "icon": "lock",
+          "title": "Compra segura",
+          "text": "Seus dados protegidos"
+        }
+      ]
+    },
+    {
+      "id": "icon_color",
+      "type": "color",
+      "label": "Cor dos ícones",
+      "group": "Cores"
+    },
+    {
+      "id": "spacing",
+      "type": "select",
+      "label": "Espaço acima",
+      "group": "Layout",
+      "display": "buttons",
+      "options": [
+        {
+          "value": "none",
+          "label": "Nenhum"
+        },
+        {
+          "value": "small",
+          "label": "Pequeno"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "large",
+          "label": "Grande"
+        }
+      ],
+      "default": "normal"
+    },
+    {
+      "id": "background",
+      "type": "color",
+      "label": "Cor de fundo",
+      "group": "Cores",
+      "help": "Com uma cor, a seção vira um painel de cantos arredondados."
+    },
+    {
+      "id": "text_color",
+      "type": "color",
+      "label": "Cor do texto",
+      "group": "Cores"
+    }
+  ]
+}

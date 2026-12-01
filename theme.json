@@ -1,0 +1,56 @@
+{
+  "name": "Pura",
+  "version": "1.0.0",
+  "model": 2,
+  "hosts": {
+    "frame": [
+      "https://www.youtube-nocookie.com"
+    ],
+    "img": [
+      "https://i.ytimg.com"
+    ]
+  },
+  "catalog": {
+    "description": "Um tema leve e acolhedor para lojas de skincare, beleza limpa e dermocosméticos, com tons pastel, cantos arredondados e seções feitas para o nicho: rotina em passos, glossário de ativos, compra por tipo de pele, antes e depois e selos.",
+    "highlights": [
+      "Feito para skincare, beleza limpa e dermocosméticos",
+      "Rotina em passos, com os produtos de cada etapa",
+      "Glossário de ingredientes ativos em cards",
+      "Compra por tipo de pele e antes e depois arrastável",
+      "Selos de vegano, cruelty-free e dermatologicamente testado",
+      "Três presets, Menta, Pêssego e Lavanda, com cores e fontes ajustáveis",
+      "Cabeçalho, sacola, rodapé, cards, galeria e filtros em estilos à escolha",
+      "Filtros, ordenação e paginação nas categorias e na busca"
+    ],
+    "changes": [
+      "Primeira versão do tema."
+    ],
+    "demo": "https://tema-pura.yampi-store.com",
+    "images": [
+      {
+        "src": "catalogo/inicio-computador.webp",
+        "alt": "Página inicial no computador, com o banner em tons de menta e a compra por tipo de pele"
+      },
+      {
+        "src": "catalogo/inicio-celular.webp",
+        "alt": "Página inicial no celular"
+      },
+      {
+        "src": "catalogo/produto-computador.webp",
+        "alt": "Página de produto no computador, no preset Pêssego, com o cabeçalho centralizado e as informações em abas"
+      },
+      {
+        "src": "catalogo/produto-celular.webp",
+        "alt": "Página de produto no celular"
+      },
+      {
+        "src": "catalogo/categoria-computador.webp",
+        "alt": "Categoria no computador, no preset Lavanda, com o cabeçalho mínimo e cinco cards editoriais por linha"
+      },
+      {
+        "src": "catalogo/categoria-celular.webp",
+        "alt": "Categoria no celular"
+      }
+    ]
+  }
+}

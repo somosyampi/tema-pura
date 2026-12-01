@@ -1,0 +1,211 @@
+{
+  "name": "Produto",
+  "icon": "shirt",
+  "pages": [
+    "product"
+  ],
+  "static": true,
+  "settings": [
+    {
+      "id": "show_breadcrumbs",
+      "type": "boolean",
+      "label": "Trilha de navegação",
+      "default": true,
+      "group": "Informações"
+    },
+    {
+      "id": "show_brand",
+      "type": "boolean",
+      "label": "Marca",
+      "default": true,
+      "group": "Informações"
+    },
+    {
+      "id": "show_ratings",
+      "type": "boolean",
+      "label": "Nota das avaliações",
+      "default": true,
+      "group": "Informações"
+    },
+    {
+      "id": "show_installments",
+      "type": "boolean",
+      "label": "Parcelas",
+      "default": true,
+      "group": "Informações"
+    },
+    {
+      "id": "show_warranty",
+      "type": "boolean",
+      "label": "Garantia",
+      "default": true,
+      "group": "Informações"
+    },
+    {
+      "id": "add_label",
+      "type": "text",
+      "label": "Texto do botão de compra",
+      "group": "Compra",
+      "placeholder": "Adicionar à sacola",
+      "default": "Adicionar à sacola"
+    },
+    {
+      "id": "low_stock",
+      "type": "number",
+      "label": "Aviso de estoque baixo",
+      "group": "Compra",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "default": 5,
+      "help": "Com até quantas unidades o produto avisa que está acabando; 0 desliga o aviso."
+    },
+    {
+      "id": "seals",
+      "type": "list",
+      "label": "Selos abaixo do botão",
+      "group": "Selos",
+      "max": 4,
+      "fields": [
+        {
+          "id": "icon",
+          "type": "select",
+          "label": "Ícone",
+          "display": "images",
+          "options": [
+            {
+              "value": "leaf",
+              "label": "Vegano / Natural",
+              "image": "/icons/leaf.svg"
+            },
+            {
+              "value": "rabbit",
+              "label": "Cruelty-free",
+              "image": "/icons/rabbit.svg"
+            },
+            {
+              "value": "flask",
+              "label": "Testado",
+              "image": "/icons/flask.svg"
+            },
+            {
+              "value": "free",
+              "label": "Livre de",
+              "image": "/icons/free.svg"
+            },
+            {
+              "value": "recycle",
+              "label": "Troca / Reciclável",
+              "image": "/icons/recycle.svg"
+            },
+            {
+              "value": "heart",
+              "label": "Cuidado",
+              "image": "/icons/heart.svg"
+            },
+            {
+              "value": "sparkle",
+              "label": "Brilho / Viço",
+              "image": "/icons/sparkle.svg"
+            },
+            {
+              "value": "drop",
+              "label": "Hidratação / Oleosa",
+              "image": "/icons/drop.svg"
+            },
+            {
+              "value": "sun",
+              "label": "Sol / FPS",
+              "image": "/icons/sun.svg"
+            },
+            {
+              "value": "shield",
+              "label": "Proteção",
+              "image": "/icons/shield.svg"
+            },
+            {
+              "value": "truck",
+              "label": "Frete / Entrega",
+              "image": "/icons/truck.svg"
+            },
+            {
+              "value": "lock",
+              "label": "Segurança",
+              "image": "/icons/lock.svg"
+            }
+          ],
+          "default": "leaf"
+        },
+        {
+          "id": "text",
+          "type": "text",
+          "label": "Texto"
+        }
+      ],
+      "default": [
+        {
+          "icon": "leaf",
+          "text": "Vegano"
+        },
+        {
+          "icon": "rabbit",
+          "text": "Cruelty-free"
+        },
+        {
+          "icon": "flask",
+          "text": "Dermatologicamente testado"
+        }
+      ]
+    },
+    {
+      "id": "show_kits",
+      "type": "boolean",
+      "label": "Kits",
+      "default": true,
+      "group": "Conteúdo"
+    },
+    {
+      "id": "show_video",
+      "type": "boolean",
+      "label": "Vídeo do produto",
+      "default": true,
+      "group": "Conteúdo"
+    },
+    {
+      "id": "description_title",
+      "type": "text",
+      "label": "Título da descrição",
+      "group": "Conteúdo",
+      "default": "Sobre o produto"
+    },
+    {
+      "id": "description_open",
+      "type": "boolean",
+      "label": "Descrição aberta",
+      "default": true,
+      "group": "Conteúdo"
+    },
+    {
+      "id": "details_title",
+      "type": "text",
+      "label": "Título dos detalhes",
+      "group": "Conteúdo",
+      "help": "Os detalhes vêm da ficha técnica do produto.",
+      "default": "Composição e modo de uso"
+    },
+    {
+      "id": "show_specifications",
+      "type": "boolean",
+      "label": "Detalhes",
+      "default": true,
+      "group": "Conteúdo"
+    },
+    {
+      "id": "show_shipping",
+      "type": "boolean",
+      "label": "Entrega e trocas",
+      "default": true,
+      "group": "Conteúdo"
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "name": "Carrossel de imagens",
+  "icon": "carousel",
+  "pages": [
+    "home",
+    "product",
+    "listing",
+    "search",
+    "page"
+  ],
+  "settings": [
+    {
+      "id": "title",
+      "type": "text",
+      "label": "Título",
+      "group": "Texto",
+      "default": "Inspire-se"
+    },
+    {
+      "id": "text",
+      "type": "textarea",
+      "label": "Texto",
+      "group": "Texto"
+    },
+    {
+      "id": "banners",
+      "type": "banners",
+      "label": "Imagens",
+      "max": 12,
+      "help": "Cada banner pode levar a um link."
+    },
+    {
+      "id": "per_view",
+      "type": "number",
+      "label": "Imagens por vez no computador",
+      "group": "Layout",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "id": "ratio",
+      "type": "select",
+      "label": "Formato das imagens",
+      "group": "Layout",
+      "display": "buttons",
+      "options": [
+        {
+          "value": "portrait",
+          "label": "Retrato"
+        },
+        {
+          "value": "square",
+          "label": "Quadrado"
+        },
+        {
+          "value": "landscape",
+          "label": "Paisagem"
+        }
+      ],
+      "default": "portrait"
+    },
+    {
+      "id": "captions",
+      "type": "boolean",
+      "label": "Nome do banner como legenda",
+      "default": true,
+      "group": "Layout"
+    },
+    {
+      "id": "spacing",
+      "type": "select",
+      "label": "Espaço acima",
+      "group": "Layout",
+      "display": "buttons",
+      "options": [
+        {
+          "value": "none",
+          "label": "Nenhum"
+        },
+        {
+          "value": "small",
+          "label": "Pequeno"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "large",
+          "label": "Grande"
+        }
+      ],
+      "default": "normal"
+    },
+    {
+      "id": "background",
+      "type": "color",
+      "label": "Cor de fundo",
+      "group": "Cores",
+      "help": "Com uma cor, a seção vira um painel de cantos arredondados."
+    },
+    {
+      "id": "text_color",
+      "type": "color",
+      "label": "Cor do texto",
+      "group": "Cores"
+    }
+  ]
+}

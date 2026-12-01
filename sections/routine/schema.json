@@ -1,0 +1,162 @@
+{
+  "name": "Rotina em passos",
+  "icon": "list-numbers",
+  "pages": [
+    "home",
+    "product",
+    "listing",
+    "search",
+    "page"
+  ],
+  "settings": [
+    {
+      "id": "eyebrow",
+      "type": "text",
+      "label": "Sobretítulo",
+      "group": "Texto",
+      "default": "Passo a passo"
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "label": "Título",
+      "group": "Texto",
+      "help": "Entre asteriscos, a palavra ganha destaque.",
+      "default": "Sua rotina em *3 passos*"
+    },
+    {
+      "id": "text",
+      "type": "textarea",
+      "label": "Texto",
+      "group": "Texto",
+      "default": "Uma rotina curta, feita todo dia, faz mais pela pele do que dez produtos usados de vez em quando."
+    },
+    {
+      "id": "steps",
+      "type": "list",
+      "label": "Passos",
+      "max": 5,
+      "fields": [
+        {
+          "id": "label",
+          "type": "text",
+          "label": "Quando",
+          "help": "Como Manhã e noite."
+        },
+        {
+          "id": "title",
+          "type": "text",
+          "label": "Título"
+        },
+        {
+          "id": "text",
+          "type": "textarea",
+          "label": "Texto"
+        },
+        {
+          "id": "products",
+          "type": "products",
+          "label": "Produtos",
+          "max": 3
+        }
+      ],
+      "default": [
+        {
+          "label": "Manhã e noite",
+          "title": "Limpe",
+          "text": "Um gel de limpeza suave tira a oleosidade e as impurezas sem ressecar a pele."
+        },
+        {
+          "label": "Manhã e noite",
+          "title": "Trate",
+          "text": "O sérum leva os ativos que a sua pele pede, como niacinamida, vitamina C ou retinol."
+        },
+        {
+          "label": "Manhã",
+          "title": "Hidrate e proteja",
+          "text": "Finalize com o hidratante e, de manhã, com o protetor solar. Reaplique ao longo do dia."
+        }
+      ]
+    },
+    {
+      "id": "layout",
+      "type": "select",
+      "label": "Formato",
+      "group": "Layout",
+      "display": "buttons",
+      "options": [
+        {
+          "value": "columns",
+          "label": "Colunas"
+        },
+        {
+          "value": "timeline",
+          "label": "Linha do tempo"
+        }
+      ],
+      "default": "columns"
+    },
+    {
+      "id": "cta_label",
+      "type": "text",
+      "label": "Texto do botão",
+      "group": "Botões",
+      "help": "Vazio, o botão não aparece.",
+      "default": "Ver todos os produtos"
+    },
+    {
+      "id": "cta_link",
+      "type": "url",
+      "label": "Link do botão",
+      "group": "Botões",
+      "default": "/"
+    },
+    {
+      "id": "spacing",
+      "type": "select",
+      "label": "Espaço acima",
+      "group": "Layout",
+      "display": "buttons",
+      "options": [
+        {
+          "value": "none",
+          "label": "Nenhum"
+        },
+        {
+          "value": "small",
+          "label": "Pequeno"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "large",
+          "label": "Grande"
+        }
+      ],
+      "default": "normal"
+    },
+    {
+      "id": "panel",
+      "type": "boolean",
+      "label": "Fundo em painel",
+      "group": "Cores",
+      "default": true,
+      "help": "Um painel de cantos arredondados, na cor de superfície do tema."
+    },
+    {
+      "id": "background",
+      "type": "color",
+      "label": "Cor de fundo",
+      "group": "Cores",
+      "help": "Com uma cor, a seção vira um painel de cantos arredondados."
+    },
+    {
+      "id": "text_color",
+      "type": "color",
+      "label": "Cor do texto",
+      "group": "Cores"
+    }
+  ]
+}

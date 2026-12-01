@@ -1,0 +1,154 @@
+{
+  "name": "Perguntas frequentes",
+  "icon": "question",
+  "pages": [
+    "home",
+    "product",
+    "listing",
+    "search",
+    "page"
+  ],
+  "settings": [
+    {
+      "id": "eyebrow",
+      "type": "text",
+      "label": "Sobretítulo",
+      "group": "Texto",
+      "default": "Dúvidas"
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "label": "Título",
+      "group": "Texto",
+      "help": "Entre asteriscos, a palavra ganha destaque.",
+      "default": "Perguntas *frequentes*"
+    },
+    {
+      "id": "text",
+      "type": "textarea",
+      "label": "Texto",
+      "group": "Texto",
+      "default": "Não achou o que procurava? A nossa equipe responde rapidinho."
+    },
+    {
+      "id": "cta_label",
+      "type": "text",
+      "label": "Texto do botão",
+      "group": "Botões",
+      "help": "Vazio, o botão não aparece.",
+      "default": "Fale com a gente"
+    },
+    {
+      "id": "cta_link",
+      "type": "url",
+      "label": "Link do botão",
+      "group": "Botões",
+      "default": "/atendimento/contato"
+    },
+    {
+      "id": "items",
+      "type": "list",
+      "label": "Perguntas",
+      "max": 20,
+      "fields": [
+        {
+          "id": "question",
+          "type": "text",
+          "label": "Pergunta"
+        },
+        {
+          "id": "answer",
+          "type": "textarea",
+          "label": "Resposta"
+        }
+      ],
+      "default": [
+        {
+          "question": "Como escolho os produtos para o meu tipo de pele?",
+          "answer": "Cada produto indica os tipos de pele a que se destina. Se tiver dúvida, comece pela rotina básica: limpeza suave, hidratante e protetor solar."
+        },
+        {
+          "question": "Posso usar ácidos e vitamina C durante o dia?",
+          "answer": "Pode, desde que use protetor solar e reaplique ao longo do dia. Ativos como o retinol ficam para a rotina da noite."
+        },
+        {
+          "question": "Os produtos são veganos e cruelty-free?",
+          "answer": "As fórmulas não levam ingredientes de origem animal e não são testadas em animais."
+        },
+        {
+          "question": "Quanto tempo leva para ver resultado?",
+          "answer": "A pele leva cerca de 28 dias para se renovar. Use os produtos todos os dias por pelo menos quatro semanas."
+        },
+        {
+          "question": "Como funcionam as trocas e devoluções?",
+          "answer": "Você pode pedir a troca ou a devolução em até 7 dias depois de receber o pedido, com o produto lacrado."
+        }
+      ]
+    },
+    {
+      "id": "layout",
+      "type": "select",
+      "label": "Formato",
+      "group": "Layout",
+      "display": "buttons",
+      "options": [
+        {
+          "value": "side",
+          "label": "Título ao lado"
+        },
+        {
+          "value": "stacked",
+          "label": "Título em cima"
+        }
+      ],
+      "default": "side"
+    },
+    {
+      "id": "first_open",
+      "type": "boolean",
+      "label": "Primeira pergunta aberta",
+      "default": true,
+      "group": "Layout"
+    },
+    {
+      "id": "spacing",
+      "type": "select",
+      "label": "Espaço acima",
+      "group": "Layout",
+      "display": "buttons",
+      "options": [
+        {
+          "value": "none",
+          "label": "Nenhum"
+        },
+        {
+          "value": "small",
+          "label": "Pequeno"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "large",
+          "label": "Grande"
+        }
+      ],
+      "default": "normal"
+    },
+    {
+      "id": "background",
+      "type": "color",
+      "label": "Cor de fundo",
+      "group": "Cores",
+      "help": "Com uma cor, a seção vira um painel de cantos arredondados."
+    },
+    {
+      "id": "text_color",
+      "type": "color",
+      "label": "Cor do texto",
+      "group": "Cores"
+    }
+  ]
+}

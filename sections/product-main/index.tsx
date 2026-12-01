@@ -1,0 +1,126 @@
+import { Accordion } from '@yampi/store-components/accordion'
+import { Crumbs } from '@yampi/store-components/crumbs'
+import { JsonLd } from '@yampi/store-components/json-ld'
+import { KitOffer } from '@yampi/store-components/kit'
+import { plain } from '@yampi/store-components/lib/format'
+import { productSchema } from '@yampi/store-components/lib/schema'
+import { ProductView } from '@yampi/store-components/product-view'
+import { Prose } from '@yampi/store-components/prose'
+import { Video } from '@yampi/store-components/video'
+import type { ReactNode } from 'react'
+import { Icon, isIcon } from '../../src/icons'
+import type { Props, Settings } from '../../src/shared'
+
+const PHOTO_SIZES = '(min-width: 900px) 44vw, 92vw'
+const THUMB = { width: 72, height: 72 }
+const TILE = { width: 480, height: 480 }
+
+function Tabs({ panels }: { panels: { title: string; body: ReactNode }[] }) {
+  return (
+    <div className="info-tabs">
+      {panels.map((panel, index) => [
+        <input key={`input-${index}`} type="radio" name="informacoes" id={`informacao-${index}`} defaultChecked={index === 0} />,
+        <label key={`label-${index}`} htmlFor={`informacao-${index}`}>
+          {panel.title}
+        </label>,
+      ])}
+      {panels.map((panel, index) => (
+        <div key={index} className="info-panel">
+          <h2 className="sr-only">{panel.title}</h2>
+          {panel.body}
+        </div>
+      ))}
+    </div>
+  )
+}
+
+export default function ProductMain({ settings, store, model }: Props) {
+  if (model.page !== 'product') return null
+  const { product, siteUrl } = model
+  const theme = model.settings as Settings
+  const gallery = theme.product_gallery ?? 'side'
+  const seals = (settings.seals as Settings[]).filter((seal) => seal.text)
+  const panels = [
+    product.description && { title: settings.description_title || 'Sobre o produto', body: <Prose html={product.description} />, open: settings.description_open },
+    settings.show_specifications && product.specifications && { title: settings.details_title || 'Detalhes', body: <Prose html={product.specifications} /> },
+    settings.show_shipping && {
+      title: 'Entrega e trocas',
+      body: (
+        <div className="prose">
+          <p>O frete e o prazo de entrega são calculados no checkout, a partir do seu CEP.</p>
+          <ul>
+            {store.pages.map((page) => (
+              <li key={page.slug}>
+                <a href={`/atendimento/${page.slug}`}>{page.name}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ),
+    },
+  ].filter((panel): panel is { title: string; body: ReactNode; open?: boolean } => !!panel)
+
+  return (
+    <div className="page product-page" data-gallery={gallery}>
+      <JsonLd
+        data={productSchema({
+          id: product.id,
+          name: product.name,
+          url: `${siteUrl}/${product.slug}/p`,
+          images: product.images,
+          description: plain(product.description ?? '').slice(0, 5000) || undefined,
+          brand: product.brand,
+          category: product.trail.map((category) => category.name).join(' > ') || undefined,
+          variations: product.variations,
+          skus: product.skus,
+          prices: product.prices,
+          ratings: product.rated?.ratings,
+          reviews: product.rated?.reviews,
+        })}
+      />
+      {settings.show_breadcrumbs && <Crumbs trail={product.trail} current={product.name} siteUrl={siteUrl} />}
+
+      <ProductView
+        name={product.name}
+        brand={settings.show_brand ? product.brand : undefined}
+        images={product.images}
+        prices={settings.show_installments ? product.prices : { ...product.prices, installments: undefined }}
+        variations={product.variations}
+        skus={product.skus}
+        tiers={product.tiers}
+        flags={product.flags}
+        ratings={settings.show_ratings ? product.rated?.ratings : undefined}
+        warranty={settings.show_warranty ? product.warranty : undefined}
+        installments={settings.show_installments ? product.installments : undefined}
+        cashbacks={store.cashbacks}
+        lowStock={settings.low_stock}
+        groups={product.groups}
+        sizes={PHOTO_SIZES}
+        thumb={gallery === 'grid' ? TILE : THUMB}
+        labels={{ add: settings.add_label || 'Adicionar à sacola' }}
+      >
+        {seals.length > 0 && (
+          <ul className="product-seals">
+            {seals.map((seal, index) => (
+              <li key={index}>
+                {isIcon(seal.icon) && <Icon name={seal.icon} />}
+                {seal.text}
+              </li>
+            ))}
+          </ul>
+        )}
+        {settings.show_kits && product.kits.map((kit) => <KitOffer key={kit.id} kit={kit} labels={{ add: 'Adicionar kit à sacola' }} />)}
+        {settings.show_video && product.video && <Video url={product.video} title={`Vídeo de ${product.name}`} sizes={PHOTO_SIZES} />}
+        {theme.product_info === 'tabs' ? (
+          panels.length > 0 && <Tabs panels={panels} />
+        ) : (
+          panels.map((panel) => (
+            <Accordion key={panel.title} title={panel.title} open={panel.open}>
+              {panel.body}
+            </Accordion>
+          ))
+        )}
+      </ProductView>
+    </div>
+  )
+}

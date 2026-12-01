@@ -1,0 +1,145 @@
+{
+  "name": "Depoimentos",
+  "icon": "stars",
+  "pages": [
+    "home",
+    "product",
+    "listing",
+    "search",
+    "page"
+  ],
+  "settings": [
+    {
+      "id": "eyebrow",
+      "type": "text",
+      "label": "Sobretítulo",
+      "group": "Texto",
+      "default": "Quem usa, conta"
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "label": "Título",
+      "group": "Texto",
+      "help": "Entre asteriscos, a palavra ganha destaque.",
+      "default": "Pele *feliz*, cliente feliz"
+    },
+    {
+      "id": "reviews",
+      "type": "reviews",
+      "label": "Avaliações da loja",
+      "max": 12,
+      "help": "Com avaliações escolhidas, elas tomam o lugar dos depoimentos abaixo."
+    },
+    {
+      "id": "items",
+      "type": "list",
+      "label": "Depoimentos",
+      "max": 12,
+      "fields": [
+        {
+          "id": "quote",
+          "type": "textarea",
+          "label": "Depoimento"
+        },
+        {
+          "id": "name",
+          "type": "text",
+          "label": "Nome"
+        },
+        {
+          "id": "detail",
+          "type": "text",
+          "label": "Detalhe",
+          "help": "Como o tipo de pele ou o produto usado."
+        },
+        {
+          "id": "rating",
+          "type": "number",
+          "label": "Nota",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "default": 5
+        }
+      ],
+      "default": [
+        {
+          "quote": "Minha pele oleosa finalmente ficou equilibrada. O sérum é leve, absorve rápido e não deixa brilho.",
+          "name": "Juliana M.",
+          "detail": "Pele oleosa",
+          "rating": 5
+        },
+        {
+          "quote": "Uso a rotina completa há dois meses. As manchas clarearam e a pele está muito mais uniforme.",
+          "name": "Camila R.",
+          "detail": "Pele mista",
+          "rating": 5
+        },
+        {
+          "quote": "Tenho a pele sensível e nada me irritou. Textura gostosa e o hidratante dura o dia todo.",
+          "name": "Fernanda L.",
+          "detail": "Pele sensível",
+          "rating": 5
+        }
+      ]
+    },
+    {
+      "id": "layout",
+      "type": "select",
+      "label": "Formato",
+      "group": "Layout",
+      "display": "buttons",
+      "options": [
+        {
+          "value": "grid",
+          "label": "Grade"
+        },
+        {
+          "value": "carousel",
+          "label": "Carrossel"
+        }
+      ],
+      "default": "grid"
+    },
+    {
+      "id": "spacing",
+      "type": "select",
+      "label": "Espaço acima",
+      "group": "Layout",
+      "display": "buttons",
+      "options": [
+        {
+          "value": "none",
+          "label": "Nenhum"
+        },
+        {
+          "value": "small",
+          "label": "Pequeno"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "large",
+          "label": "Grande"
+        }
+      ],
+      "default": "normal"
+    },
+    {
+      "id": "background",
+      "type": "color",
+      "label": "Cor de fundo",
+      "group": "Cores",
+      "help": "Com uma cor, a seção vira um painel de cantos arredondados."
+    },
+    {
+      "id": "text_color",
+      "type": "color",
+      "label": "Cor do texto",
+      "group": "Cores"
+    }
+  ]
+}

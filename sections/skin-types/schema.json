@@ -1,0 +1,223 @@
+{
+  "name": "Tipo de pele",
+  "icon": "droplet",
+  "pages": [
+    "home",
+    "product",
+    "listing",
+    "search",
+    "page"
+  ],
+  "settings": [
+    {
+      "id": "title",
+      "type": "text",
+      "label": "Título",
+      "group": "Texto",
+      "help": "Entre asteriscos, a palavra ganha destaque.",
+      "default": "Compre por *tipo de pele*"
+    },
+    {
+      "id": "text",
+      "type": "textarea",
+      "label": "Texto",
+      "group": "Texto"
+    },
+    {
+      "id": "items",
+      "type": "list",
+      "label": "Tipos de pele",
+      "max": 8,
+      "fields": [
+        {
+          "id": "label",
+          "type": "text",
+          "label": "Nome"
+        },
+        {
+          "id": "text",
+          "type": "text",
+          "label": "Descrição"
+        },
+        {
+          "id": "icon",
+          "type": "select",
+          "label": "Ícone",
+          "display": "images",
+          "options": [
+            {
+              "value": "drop",
+              "label": "Hidratação / Oleosa",
+              "image": "/icons/drop.svg"
+            },
+            {
+              "value": "dry",
+              "label": "Seca",
+              "image": "/icons/dry.svg"
+            },
+            {
+              "value": "half",
+              "label": "Mista",
+              "image": "/icons/half.svg"
+            },
+            {
+              "value": "feather",
+              "label": "Sensível",
+              "image": "/icons/feather.svg"
+            },
+            {
+              "value": "spot",
+              "label": "Acne",
+              "image": "/icons/spot.svg"
+            },
+            {
+              "value": "hourglass",
+              "label": "Madura",
+              "image": "/icons/hourglass.svg"
+            },
+            {
+              "value": "smile",
+              "label": "Normal / Bem-estar",
+              "image": "/icons/smile.svg"
+            },
+            {
+              "value": "sun",
+              "label": "Sol / FPS",
+              "image": "/icons/sun.svg"
+            },
+            {
+              "value": "sparkle",
+              "label": "Brilho / Viço",
+              "image": "/icons/sparkle.svg"
+            }
+          ],
+          "default": "drop"
+        },
+        {
+          "id": "category",
+          "type": "category",
+          "label": "Categoria"
+        },
+        {
+          "id": "link",
+          "type": "url",
+          "label": "Link",
+          "help": "Vale quando não há categoria."
+        }
+      ],
+      "default": [
+        {
+          "label": "Oleosa",
+          "text": "Brilho e poros aparentes",
+          "icon": "drop",
+          "link": "/busca?q=oleosa"
+        },
+        {
+          "label": "Mista",
+          "text": "Oleosa na zona T",
+          "icon": "half",
+          "link": "/busca?q=mista"
+        },
+        {
+          "label": "Seca",
+          "text": "Repuxa e descama",
+          "icon": "dry",
+          "link": "/busca?q=seca"
+        },
+        {
+          "label": "Sensível",
+          "text": "Fica vermelha fácil",
+          "icon": "feather",
+          "link": "/busca?q=sensivel"
+        },
+        {
+          "label": "Acneica",
+          "text": "Cravos e espinhas",
+          "icon": "spot",
+          "link": "/busca?q=acne"
+        },
+        {
+          "label": "Madura",
+          "text": "Linhas e firmeza",
+          "icon": "hourglass",
+          "link": "/busca?q=antissinais"
+        }
+      ]
+    },
+    {
+      "id": "style",
+      "type": "select",
+      "label": "Estilo",
+      "group": "Layout",
+      "display": "buttons",
+      "options": [
+        {
+          "value": "chips",
+          "label": "Botões"
+        },
+        {
+          "value": "cards",
+          "label": "Cards"
+        }
+      ],
+      "default": "chips"
+    },
+    {
+      "id": "align",
+      "type": "select",
+      "label": "Alinhamento",
+      "group": "Layout",
+      "display": "buttons",
+      "options": [
+        {
+          "value": "left",
+          "label": "Esquerda"
+        },
+        {
+          "value": "center",
+          "label": "Centro"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "id": "spacing",
+      "type": "select",
+      "label": "Espaço acima",
+      "group": "Layout",
+      "display": "buttons",
+      "options": [
+        {
+          "value": "none",
+          "label": "Nenhum"
+        },
+        {
+          "value": "small",
+          "label": "Pequeno"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "large",
+          "label": "Grande"
+        }
+      ],
+      "default": "normal"
+    },
+    {
+      "id": "background",
+      "type": "color",
+      "label": "Cor de fundo",
+      "group": "Cores",
+      "help": "Com uma cor, a seção vira um painel de cantos arredondados."
+    },
+    {
+      "id": "text_color",
+      "type": "color",
+      "label": "Cor do texto",
+      "group": "Cores"
+    }
+  ]
+}

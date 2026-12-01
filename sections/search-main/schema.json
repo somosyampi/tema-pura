@@ -1,0 +1,114 @@
+{
+  "name": "Resultados da busca",
+  "icon": "magnifying-glass",
+  "pages": [
+    "search"
+  ],
+  "static": true,
+  "settings": [
+    {
+      "id": "title",
+      "type": "text",
+      "label": "Título",
+      "group": "Topo",
+      "help": "{busca} vira o termo buscado.",
+      "default": "Resultados para “{busca}”"
+    },
+    {
+      "id": "title_align",
+      "type": "select",
+      "label": "Alinhamento do título",
+      "group": "Topo",
+      "display": "buttons",
+      "options": [
+        {
+          "value": "left",
+          "label": "Esquerda"
+        },
+        {
+          "value": "center",
+          "label": "Centro"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "id": "show_breadcrumbs",
+      "type": "boolean",
+      "label": "Trilha de navegação",
+      "default": true,
+      "group": "Topo"
+    },
+    {
+      "id": "show_count",
+      "type": "boolean",
+      "label": "Quantidade de produtos",
+      "default": true,
+      "group": "Topo"
+    },
+    {
+      "id": "sort_best_sellers",
+      "type": "boolean",
+      "label": "Mais vendidos",
+      "default": true,
+      "group": "Ordenações"
+    },
+    {
+      "id": "sort_newest",
+      "type": "boolean",
+      "label": "Novidades",
+      "default": true,
+      "group": "Ordenações"
+    },
+    {
+      "id": "sort_rating",
+      "type": "boolean",
+      "label": "Melhor avaliação",
+      "default": true,
+      "group": "Ordenações"
+    },
+    {
+      "id": "sort_lowest_price",
+      "type": "boolean",
+      "label": "Menor preço",
+      "default": true,
+      "group": "Ordenações"
+    },
+    {
+      "id": "sort_highest_price",
+      "type": "boolean",
+      "label": "Maior preço",
+      "default": true,
+      "group": "Ordenações"
+    },
+    {
+      "id": "empty_text",
+      "type": "text",
+      "label": "Mensagem",
+      "group": "Sem resultados",
+      "default": "Nenhum produto encontrado para “{busca}”."
+    },
+    {
+      "id": "show_popular",
+      "type": "boolean",
+      "label": "Sugerir os mais buscados",
+      "default": true,
+      "group": "Sem resultados",
+      "help": "Os termos mais buscados da loja, também na busca curta demais."
+    },
+    {
+      "id": "popular_title",
+      "type": "text",
+      "label": "Título das sugestões",
+      "group": "Sem resultados",
+      "default": "Os mais buscados"
+    },
+    {
+      "id": "short_text",
+      "type": "text",
+      "label": "Mensagem",
+      "group": "Busca curta",
+      "default": "Digite ao menos 2 letras para buscar."
+    }
+  ]
+}
