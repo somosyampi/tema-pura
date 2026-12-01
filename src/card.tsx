@@ -52,7 +52,7 @@ export function Products({ products, columns = 4, mobile = 2, layout = 'grid', e
   const sizes = sizesFor(columns)
 
   return (
-    <ul className={layout === 'carousel' ? 'grid rail' : 'grid'} aria-label={label} style={{ '--cols': columns, '--cols-mobile': mobile } as CSSProperties}>
+    <ul className={layout === 'carousel' ? 'grid rail' : 'grid'} aria-label={label} style={{ '--cols': columns, '--cols-tablet': Math.min(columns, 4), '--cols-mobile': mobile } as CSSProperties}>
       {products.map((product, index) => (
         <ProductCard key={product.id} product={product} sizes={sizes} eager={index < eager} />
       ))}

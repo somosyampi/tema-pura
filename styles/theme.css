@@ -463,7 +463,13 @@ button {
 
 .notice ul {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.notice[data-marquee] ul {
   flex: none;
+  flex-wrap: nowrap;
 }
 
 .notice li {
@@ -479,7 +485,7 @@ button {
   display: block;
 }
 
-@media (max-width: 699.98px) {
+@media (max-width: 999.98px) {
   .notice:not([data-marquee]) li:not(:first-child) {
     display: none;
   }
@@ -1288,9 +1294,9 @@ body:not(:has(.home)) .notice[data-only-home] {
 
 @media (min-width: 700px) {
   .grid {
-    --n: 3;
+    --n: var(--cols-tablet, 3);
 
-    gap: 40px 18px;
+    gap: 40px 16px;
   }
 }
 
