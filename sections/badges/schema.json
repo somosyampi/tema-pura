@@ -1,0 +1,204 @@
+{
+  "name": "Selos",
+  "icon": "badge-check",
+  "pages": [
+    "home",
+    "product",
+    "listing",
+    "search",
+    "page"
+  ],
+  "groups": [
+    "footer"
+  ],
+  "settings": [
+    {
+      "id": "title",
+      "type": "text",
+      "label": "Título",
+      "group": "Texto",
+      "help": "Entre asteriscos, a palavra ganha destaque.",
+      "default": "Feito com *consciência*"
+    },
+    {
+      "id": "text",
+      "type": "textarea",
+      "label": "Texto",
+      "group": "Texto"
+    },
+    {
+      "id": "items",
+      "type": "list",
+      "label": "Selos",
+      "max": 6,
+      "fields": [
+        {
+          "id": "icon",
+          "type": "select",
+          "label": "Ícone",
+          "display": "images",
+          "options": [
+            {
+              "value": "leaf",
+              "label": "Vegano / Natural",
+              "image": "/icons/leaf.svg"
+            },
+            {
+              "value": "rabbit",
+              "label": "Cruelty-free",
+              "image": "/icons/rabbit.svg"
+            },
+            {
+              "value": "flask",
+              "label": "Testado",
+              "image": "/icons/flask.svg"
+            },
+            {
+              "value": "free",
+              "label": "Livre de",
+              "image": "/icons/free.svg"
+            },
+            {
+              "value": "recycle",
+              "label": "Troca / Reciclável",
+              "image": "/icons/recycle.svg"
+            },
+            {
+              "value": "heart",
+              "label": "Cuidado",
+              "image": "/icons/heart.svg"
+            },
+            {
+              "value": "sparkle",
+              "label": "Brilho / Viço",
+              "image": "/icons/sparkle.svg"
+            },
+            {
+              "value": "drop",
+              "label": "Hidratação / Oleosa",
+              "image": "/icons/drop.svg"
+            },
+            {
+              "value": "sun",
+              "label": "Sol / FPS",
+              "image": "/icons/sun.svg"
+            },
+            {
+              "value": "shield",
+              "label": "Proteção",
+              "image": "/icons/shield.svg"
+            },
+            {
+              "value": "molecule",
+              "label": "Ativos",
+              "image": "/icons/molecule.svg"
+            },
+            {
+              "value": "bottle",
+              "label": "Produto",
+              "image": "/icons/bottle.svg"
+            }
+          ],
+          "default": "leaf"
+        },
+        {
+          "id": "label",
+          "type": "text",
+          "label": "Nome"
+        },
+        {
+          "id": "text",
+          "type": "text",
+          "label": "Texto"
+        }
+      ],
+      "default": [
+        {
+          "icon": "leaf",
+          "label": "Vegano",
+          "text": "Sem ingredientes de origem animal"
+        },
+        {
+          "icon": "rabbit",
+          "label": "Cruelty-free",
+          "text": "Nada testado em animais"
+        },
+        {
+          "icon": "flask",
+          "label": "Dermatologicamente testado",
+          "text": "Aprovado em testes com a pele"
+        },
+        {
+          "icon": "free",
+          "label": "Sem parabenos",
+          "text": "Fórmulas limpas e seguras"
+        }
+      ]
+    },
+    {
+      "id": "style",
+      "type": "select",
+      "label": "Estilo",
+      "group": "Layout",
+      "display": "buttons",
+      "options": [
+        {
+          "value": "seal",
+          "label": "Selos circulares"
+        },
+        {
+          "value": "simple",
+          "label": "Ícones"
+        }
+      ],
+      "default": "seal"
+    },
+    {
+      "id": "spin",
+      "type": "boolean",
+      "label": "Texto do selo girando",
+      "default": true,
+      "group": "Layout",
+      "help": "Só para quem não pediu menos movimento no aparelho."
+    },
+    {
+      "id": "spacing",
+      "type": "select",
+      "label": "Espaço acima",
+      "group": "Layout",
+      "display": "buttons",
+      "options": [
+        {
+          "value": "none",
+          "label": "Nenhum"
+        },
+        {
+          "value": "small",
+          "label": "Pequeno"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "large",
+          "label": "Grande"
+        }
+      ],
+      "default": "normal"
+    },
+    {
+      "id": "background",
+      "type": "color",
+      "label": "Cor de fundo",
+      "group": "Cores",
+      "help": "Com uma cor, a seção vira um painel de cantos arredondados."
+    },
+    {
+      "id": "text_color",
+      "type": "color",
+      "label": "Cor do texto",
+      "group": "Cores"
+    }
+  ]
+}

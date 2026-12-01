@@ -1,37 +1,33 @@
 import { Rating } from '@yampi/store-components/rating'
 import type { ReviewValue } from '@yampi/storefront-core/model'
-import type { CSSProperties } from 'react'
-import type { Props } from '../../src/shared'
+import { Block, SectionHead, toneOf, type Props, type Settings } from '../../src/shared'
 import Link from '../../src/shims/link'
 
-const EXAMPLES: ReviewValue[] = [1, 2, 3].map((id) => ({
-  id: -id,
-  rating: 5,
-  name: 'Nome do cliente',
-  message: 'O depoimento de quem comprou aparece aqui, com a nota que deu ao produto.',
-  created_at: { date: '' },
-  product: null,
-}))
+type Quote = { quote: string; name: string; detail: string | null; rating: number; product?: { name: string; slug: string } | null }
 
-export default function Testimonials({ settings, preview }: Props) {
-  const reviews: ReviewValue[] = settings.reviews.length || !preview ? settings.reviews : EXAMPLES
-  const { title, visible = 4 } = settings
-  if (!reviews.length) return null
+const fromReview = (review: ReviewValue): Quote => ({ quote: review.message, name: review.name, detail: null, rating: review.rating, product: review.product })
+
+export default function Testimonials({ settings }: Props) {
+  const reviews = settings.reviews as ReviewValue[]
+  const quotes: Quote[] = reviews.length ? reviews.map(fromReview) : (settings.items as Settings[]).filter((item) => item.quote).map((item) => ({ quote: item.quote, name: item.name ?? '', detail: item.detail, rating: item.rating ?? 5 }))
+  if (!quotes.length) return null
 
   return (
-    <section className="testimonials" style={{ '--visible': visible } as CSSProperties}>
-      {title && <h2>{title}</h2>}
-      <ul>
-        {reviews.map((review, index) => (
-          <li key={index} className="testimonial">
-            <Rating value={review.rating} />
-            <blockquote>{review.message}</blockquote>
+    <Block settings={settings} className="testimonials">
+      <SectionHead eyebrow={settings.eyebrow} title={settings.title} />
+      <ul className={settings.layout === 'carousel' ? 'quotes rail' : 'quotes'}>
+        {quotes.map((quote, index) => (
+          <li key={index} className="quote" data-tone={toneOf(null, index)}>
+            <Rating value={quote.rating} />
+            <blockquote>{quote.quote}</blockquote>
             <p className="byline">
-              <strong>{review.name}</strong> {review.product && <Link href={`/produto/${review.product.slug}`}>{review.product.name}</Link>}
+              <strong>{quote.name}</strong>
+              {quote.detail && <span>{quote.detail}</span>}
+              {quote.product && <Link href={`/produto/${quote.product.slug}`}>{quote.product.name}</Link>}
             </p>
           </li>
         ))}
       </ul>
-    </section>
+    </Block>
   )
 }

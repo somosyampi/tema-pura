@@ -1,0 +1,110 @@
+{
+  "name": "Produtos em destaque",
+  "icon": "image-banner-marketing",
+  "pages": [
+    "home",
+    "product",
+    "listing",
+    "search",
+    "page"
+  ],
+  "settings": [
+    {
+      "id": "eyebrow",
+      "type": "text",
+      "label": "Sobretítulo",
+      "group": "Texto",
+      "default": "Escolhidos a dedo"
+    },
+    {
+      "id": "title",
+      "type": "textarea",
+      "label": "Título",
+      "group": "Texto",
+      "help": "Entre asteriscos, a palavra ganha destaque.",
+      "default": "Favoritos para *peles sensíveis*"
+    },
+    {
+      "id": "text",
+      "type": "textarea",
+      "label": "Texto",
+      "group": "Texto",
+      "default": "Texturas leves, sem fragrância e com ativos calmantes, para a pele que pede gentileza."
+    },
+    {
+      "id": "cta_label",
+      "type": "text",
+      "label": "Texto do botão",
+      "group": "Botões",
+      "help": "Vazio, o botão não aparece.",
+      "default": "Ver a seleção"
+    },
+    {
+      "id": "cta_link",
+      "type": "url",
+      "label": "Link do botão",
+      "group": "Botões",
+      "default": "/"
+    },
+    {
+      "id": "products",
+      "type": "products",
+      "label": "Produtos",
+      "max": 8
+    },
+    {
+      "id": "flip",
+      "type": "boolean",
+      "label": "Texto à direita",
+      "default": false,
+      "group": "Layout"
+    },
+    {
+      "id": "spacing",
+      "type": "select",
+      "label": "Espaço acima",
+      "group": "Layout",
+      "display": "buttons",
+      "options": [
+        {
+          "value": "none",
+          "label": "Nenhum"
+        },
+        {
+          "value": "small",
+          "label": "Pequeno"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "large",
+          "label": "Grande"
+        }
+      ],
+      "default": "normal"
+    },
+    {
+      "id": "panel",
+      "type": "boolean",
+      "label": "Fundo em painel",
+      "group": "Cores",
+      "default": true,
+      "help": "Um painel de cantos arredondados, na cor de superfície do tema."
+    },
+    {
+      "id": "background",
+      "type": "color",
+      "label": "Cor de fundo",
+      "group": "Cores",
+      "help": "Com uma cor, a seção vira um painel de cantos arredondados."
+    },
+    {
+      "id": "text_color",
+      "type": "color",
+      "label": "Cor do texto",
+      "group": "Cores"
+    }
+  ]
+}

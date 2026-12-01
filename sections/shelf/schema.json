@@ -10,16 +10,125 @@
   ],
   "settings": [
     {
+      "id": "eyebrow",
+      "type": "text",
+      "label": "Sobretítulo",
+      "group": "Texto"
+    },
+    {
       "id": "title",
       "type": "text",
       "label": "Título",
-      "help": "Vazio, vale o nome da coleção."
+      "group": "Texto",
+      "help": "Vazio, vale o nome da coleção. Entre asteriscos, a palavra ganha destaque.",
+      "default": "Os *mais amados*"
+    },
+    {
+      "id": "text",
+      "type": "textarea",
+      "label": "Texto",
+      "group": "Texto"
+    },
+    {
+      "id": "link_label",
+      "type": "text",
+      "label": "Texto do link para a coleção",
+      "group": "Texto",
+      "help": "Vazio, o link não aparece.",
+      "default": "Ver todos"
     },
     {
       "id": "collection",
       "type": "collection",
       "label": "Coleção",
-      "products": 4
+      "products": 12
+    },
+    {
+      "id": "limit",
+      "type": "number",
+      "label": "Produtos",
+      "group": "Layout",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 8
+    },
+    {
+      "id": "layout",
+      "type": "select",
+      "label": "Formato",
+      "group": "Layout",
+      "display": "buttons",
+      "options": [
+        {
+          "value": "grid",
+          "label": "Grade"
+        },
+        {
+          "value": "carousel",
+          "label": "Carrossel"
+        }
+      ],
+      "default": "grid"
+    },
+    {
+      "id": "columns",
+      "type": "number",
+      "label": "Colunas no computador",
+      "group": "Layout",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "id": "columns_mobile",
+      "type": "number",
+      "label": "Colunas no celular",
+      "group": "Layout",
+      "min": 1,
+      "max": 2,
+      "step": 1,
+      "default": 2
+    },
+    {
+      "id": "spacing",
+      "type": "select",
+      "label": "Espaço acima",
+      "group": "Layout",
+      "display": "buttons",
+      "options": [
+        {
+          "value": "none",
+          "label": "Nenhum"
+        },
+        {
+          "value": "small",
+          "label": "Pequeno"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "large",
+          "label": "Grande"
+        }
+      ],
+      "default": "normal"
+    },
+    {
+      "id": "background",
+      "type": "color",
+      "label": "Cor de fundo",
+      "group": "Cores",
+      "help": "Com uma cor, a seção vira um painel de cantos arredondados."
+    },
+    {
+      "id": "text_color",
+      "type": "color",
+      "label": "Cor do texto",
+      "group": "Cores"
     }
   ]
 }

@@ -1,0 +1,176 @@
+{
+  "name": "Antes e depois",
+  "icon": "slider",
+  "pages": [
+    "home",
+    "product",
+    "listing",
+    "search",
+    "page"
+  ],
+  "settings": [
+    {
+      "id": "eyebrow",
+      "type": "text",
+      "label": "Sobretítulo",
+      "group": "Texto",
+      "default": "Resultados reais"
+    },
+    {
+      "id": "title",
+      "type": "textarea",
+      "label": "Título",
+      "group": "Texto",
+      "help": "Entre asteriscos, a palavra ganha destaque.",
+      "default": "*28 dias* de rotina"
+    },
+    {
+      "id": "text",
+      "type": "textarea",
+      "label": "Texto",
+      "group": "Texto",
+      "default": "Arraste para comparar a pele antes e depois de quatro semanas de uso diário."
+    },
+    {
+      "id": "before",
+      "type": "image",
+      "label": "Foto do antes",
+      "group": "Fotos"
+    },
+    {
+      "id": "after",
+      "type": "image",
+      "label": "Foto do depois",
+      "group": "Fotos",
+      "help": "Use fotos do mesmo tamanho e enquadramento."
+    },
+    {
+      "id": "before_label",
+      "type": "text",
+      "label": "Legenda do antes",
+      "group": "Fotos",
+      "default": "Antes"
+    },
+    {
+      "id": "after_label",
+      "type": "text",
+      "label": "Legenda do depois",
+      "group": "Fotos",
+      "default": "Depois"
+    },
+    {
+      "id": "start",
+      "type": "number",
+      "label": "Posição inicial da divisória (%)",
+      "group": "Fotos",
+      "min": 10,
+      "max": 90,
+      "step": 5,
+      "default": 50
+    },
+    {
+      "id": "ratio",
+      "type": "select",
+      "label": "Formato das fotos",
+      "group": "Fotos",
+      "display": "buttons",
+      "options": [
+        {
+          "value": "portrait",
+          "label": "Retrato"
+        },
+        {
+          "value": "square",
+          "label": "Quadrado"
+        },
+        {
+          "value": "landscape",
+          "label": "Paisagem"
+        }
+      ],
+      "default": "portrait"
+    },
+    {
+      "id": "stats",
+      "type": "list",
+      "label": "Números",
+      "max": 3,
+      "fields": [
+        {
+          "id": "value",
+          "type": "text",
+          "label": "Número",
+          "help": "Como 92%."
+        },
+        {
+          "id": "label",
+          "type": "text",
+          "label": "Texto"
+        }
+      ],
+      "default": [
+        {
+          "value": "92%",
+          "label": "sentiram a pele mais hidratada"
+        },
+        {
+          "value": "87%",
+          "label": "notaram o tom mais uniforme"
+        }
+      ]
+    },
+    {
+      "id": "note",
+      "type": "text",
+      "label": "Observação",
+      "group": "Texto",
+      "default": "Percepção de voluntárias depois de 28 dias de uso."
+    },
+    {
+      "id": "flip",
+      "type": "boolean",
+      "label": "Fotos à direita",
+      "default": false,
+      "group": "Layout"
+    },
+    {
+      "id": "spacing",
+      "type": "select",
+      "label": "Espaço acima",
+      "group": "Layout",
+      "display": "buttons",
+      "options": [
+        {
+          "value": "none",
+          "label": "Nenhum"
+        },
+        {
+          "value": "small",
+          "label": "Pequeno"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "large",
+          "label": "Grande"
+        }
+      ],
+      "default": "normal"
+    },
+    {
+      "id": "background",
+      "type": "color",
+      "label": "Cor de fundo",
+      "group": "Cores",
+      "help": "Com uma cor, a seção vira um painel de cantos arredondados."
+    },
+    {
+      "id": "text_color",
+      "type": "color",
+      "label": "Cor do texto",
+      "group": "Cores"
+    }
+  ]
+}

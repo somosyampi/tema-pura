@@ -1,0 +1,140 @@
+{
+  "name": "Chamada promocional",
+  "icon": "text-cta",
+  "pages": [
+    "home",
+    "product",
+    "listing",
+    "search",
+    "page"
+  ],
+  "groups": [
+    "footer"
+  ],
+  "settings": [
+    {
+      "id": "eyebrow",
+      "type": "text",
+      "label": "Sobretítulo",
+      "group": "Texto",
+      "default": "Kits de rotina"
+    },
+    {
+      "id": "title",
+      "type": "textarea",
+      "label": "Título",
+      "group": "Texto",
+      "help": "Entre asteriscos, a palavra ganha destaque.",
+      "default": "Sua rotina completa, *mais leve* no bolso"
+    },
+    {
+      "id": "text",
+      "type": "textarea",
+      "label": "Texto",
+      "group": "Texto",
+      "default": "Limpeza, tratamento e hidratação em um só pedido, com preço especial."
+    },
+    {
+      "id": "code",
+      "type": "text",
+      "label": "Cupom",
+      "group": "Texto",
+      "help": "Aparece em destaque, para o cliente copiar.",
+      "placeholder": "PURA10"
+    },
+    {
+      "id": "cta_label",
+      "type": "text",
+      "label": "Texto do botão",
+      "group": "Botões",
+      "help": "Vazio, o botão não aparece.",
+      "default": "Ver os kits"
+    },
+    {
+      "id": "cta_link",
+      "type": "url",
+      "label": "Link do botão",
+      "group": "Botões",
+      "default": "/"
+    },
+    {
+      "id": "banners",
+      "type": "banners",
+      "label": "Imagem",
+      "group": "Imagem",
+      "max": 1
+    },
+    {
+      "id": "flip",
+      "type": "boolean",
+      "label": "Imagem à esquerda",
+      "default": false,
+      "group": "Imagem"
+    },
+    {
+      "id": "align",
+      "type": "select",
+      "label": "Alinhamento",
+      "group": "Layout",
+      "display": "buttons",
+      "options": [
+        {
+          "value": "left",
+          "label": "Esquerda"
+        },
+        {
+          "value": "center",
+          "label": "Centro"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "id": "spacing",
+      "type": "select",
+      "label": "Espaço acima",
+      "group": "Layout",
+      "display": "buttons",
+      "options": [
+        {
+          "value": "none",
+          "label": "Nenhum"
+        },
+        {
+          "value": "small",
+          "label": "Pequeno"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "large",
+          "label": "Grande"
+        }
+      ],
+      "default": "normal"
+    },
+    {
+      "id": "panel",
+      "type": "boolean",
+      "label": "Fundo em painel",
+      "group": "Cores",
+      "default": true,
+      "help": "Um painel de cantos arredondados, na cor de superfície do tema."
+    },
+    {
+      "id": "background",
+      "type": "color",
+      "label": "Cor de fundo",
+      "group": "Cores",
+      "help": "Com uma cor, a seção vira um painel de cantos arredondados."
+    },
+    {
+      "id": "text_color",
+      "type": "color",
+      "label": "Cor do texto",
+      "group": "Cores"
+    }
+  ]
+}

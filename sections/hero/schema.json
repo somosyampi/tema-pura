@@ -7,10 +7,179 @@
   "limit": 1,
   "settings": [
     {
+      "id": "layout",
+      "type": "select",
+      "label": "Formato",
+      "group": "Layout",
+      "display": "buttons",
+      "options": [
+        {
+          "value": "split",
+          "label": "Texto e imagem"
+        },
+        {
+          "value": "overlay",
+          "label": "Texto sobre a imagem"
+        },
+        {
+          "value": "banner",
+          "label": "Só a arte"
+        }
+      ],
+      "default": "split",
+      "help": "Só a arte mostra os banners como foram desenhados; com mais de um, eles viram um carrossel."
+    },
+    {
+      "id": "eyebrow",
+      "type": "text",
+      "label": "Sobretítulo",
+      "group": "Texto",
+      "default": "Skincare consciente"
+    },
+    {
+      "id": "title",
+      "type": "textarea",
+      "label": "Título",
+      "group": "Texto",
+      "help": "Cada linha é uma linha do título. Entre asteriscos, a palavra ganha destaque.",
+      "default": "Pele leve,\nrotina *simples*"
+    },
+    {
+      "id": "text",
+      "type": "textarea",
+      "label": "Subtítulo",
+      "group": "Texto",
+      "default": "Fórmulas limpas, com ativos que a sua pele entende. Veganas, sem perfume e testadas por dermatologistas."
+    },
+    {
+      "id": "seals",
+      "type": "textarea",
+      "label": "Selos",
+      "group": "Texto",
+      "help": "Um por linha, abaixo dos botões.",
+      "default": "Fórmulas veganas\nCruelty-free\nTestado por dermatologistas"
+    },
+    {
+      "id": "cta_label",
+      "type": "text",
+      "label": "Texto do botão principal",
+      "group": "Botões",
+      "help": "Vazio, o botão não aparece.",
+      "default": "Comprar agora"
+    },
+    {
+      "id": "cta_link",
+      "type": "url",
+      "label": "Link do botão principal",
+      "group": "Botões",
+      "default": "/"
+    },
+    {
+      "id": "cta2_label",
+      "type": "text",
+      "label": "Texto do segundo botão",
+      "group": "Botões",
+      "help": "Vazio, o botão não aparece.",
+      "default": "Monte sua rotina"
+    },
+    {
+      "id": "cta2_link",
+      "type": "url",
+      "label": "Link do segundo botão",
+      "group": "Botões",
+      "default": "/"
+    },
+    {
       "id": "banners",
       "type": "banners",
-      "label": "Banners",
-      "max": 6
+      "label": "Imagens",
+      "group": "Imagem",
+      "max": 6,
+      "help": "Vazio, o banner mostra uma composição de cores do tema."
+    },
+    {
+      "id": "shape",
+      "type": "select",
+      "label": "Moldura da imagem",
+      "group": "Imagem",
+      "display": "buttons",
+      "options": [
+        {
+          "value": "arch",
+          "label": "Arco"
+        },
+        {
+          "value": "round",
+          "label": "Arredondada"
+        },
+        {
+          "value": "circle",
+          "label": "Círculo"
+        }
+      ],
+      "default": "arch",
+      "visible_if": {
+        "layout": "split"
+      }
+    },
+    {
+      "id": "height",
+      "type": "select",
+      "label": "Altura",
+      "group": "Layout",
+      "display": "buttons",
+      "options": [
+        {
+          "value": "small",
+          "label": "Baixa"
+        },
+        {
+          "value": "medium",
+          "label": "Média"
+        },
+        {
+          "value": "large",
+          "label": "Alta"
+        }
+      ],
+      "default": "medium",
+      "visible_if": {
+        "layout": [
+          "split",
+          "overlay"
+        ]
+      }
+    },
+    {
+      "id": "align",
+      "type": "select",
+      "label": "Alinhamento",
+      "group": "Layout",
+      "display": "buttons",
+      "options": [
+        {
+          "value": "left",
+          "label": "Esquerda"
+        },
+        {
+          "value": "center",
+          "label": "Centro"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "id": "background",
+      "type": "color",
+      "label": "Cor de fundo",
+      "group": "Cores",
+      "help": "Com uma cor, a seção vira um painel de cantos arredondados."
+    },
+    {
+      "id": "text_color",
+      "type": "color",
+      "label": "Cor do texto",
+      "group": "Cores"
     }
   ]
 }

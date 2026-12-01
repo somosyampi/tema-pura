@@ -1,5 +1,5 @@
 {
-  "name": "Categorias",
+  "name": "Lista de categorias",
   "icon": "grid-2-plus",
   "pages": [
     "home",
@@ -13,7 +13,14 @@
       "id": "title",
       "type": "text",
       "label": "Título",
-      "default": "Compre por categoria"
+      "group": "Texto",
+      "default": "Compre por *categoria*"
+    },
+    {
+      "id": "text",
+      "type": "textarea",
+      "label": "Texto",
+      "group": "Texto"
     },
     {
       "id": "items",
@@ -35,10 +42,83 @@
       ]
     },
     {
-      "id": "names",
-      "type": "boolean",
-      "label": "Mostrar os nomes",
-      "default": true
+      "id": "style",
+      "type": "select",
+      "label": "Estilo",
+      "group": "Layout",
+      "display": "buttons",
+      "options": [
+        {
+          "value": "circle",
+          "label": "Círculos"
+        },
+        {
+          "value": "card",
+          "label": "Cards"
+        },
+        {
+          "value": "chip",
+          "label": "Botões"
+        }
+      ],
+      "default": "circle"
+    },
+    {
+      "id": "align",
+      "type": "select",
+      "label": "Alinhamento",
+      "group": "Layout",
+      "display": "buttons",
+      "options": [
+        {
+          "value": "left",
+          "label": "Esquerda"
+        },
+        {
+          "value": "center",
+          "label": "Centro"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "id": "spacing",
+      "type": "select",
+      "label": "Espaço acima",
+      "group": "Layout",
+      "display": "buttons",
+      "options": [
+        {
+          "value": "none",
+          "label": "Nenhum"
+        },
+        {
+          "value": "small",
+          "label": "Pequeno"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "large",
+          "label": "Grande"
+        }
+      ],
+      "default": "normal"
+    },
+    {
+      "id": "background",
+      "type": "color",
+      "label": "Cor de fundo",
+      "group": "Cores",
+      "help": "Com uma cor, a seção vira um painel de cantos arredondados."
+    },
+    {
+      "id": "text_color",
+      "type": "color",
+      "label": "Cor do texto",
+      "group": "Cores"
     }
   ]
 }

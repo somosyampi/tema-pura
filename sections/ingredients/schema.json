@@ -1,0 +1,210 @@
+{
+  "name": "Ingredientes ativos",
+  "icon": "flask",
+  "pages": [
+    "home",
+    "product",
+    "listing",
+    "search",
+    "page"
+  ],
+  "settings": [
+    {
+      "id": "eyebrow",
+      "type": "text",
+      "label": "Sobretítulo",
+      "group": "Texto",
+      "default": "Glossário"
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "label": "Título",
+      "group": "Texto",
+      "help": "Entre asteriscos, a palavra ganha destaque.",
+      "default": "Conheça os *ativos*"
+    },
+    {
+      "id": "text",
+      "type": "textarea",
+      "label": "Texto",
+      "group": "Texto",
+      "default": "O que cada ingrediente faz pela sua pele, sem complicação."
+    },
+    {
+      "id": "items",
+      "type": "list",
+      "label": "Ingredientes",
+      "max": 12,
+      "fields": [
+        {
+          "id": "name",
+          "type": "text",
+          "label": "Nome"
+        },
+        {
+          "id": "benefit",
+          "type": "text",
+          "label": "Benefício em poucas palavras"
+        },
+        {
+          "id": "text",
+          "type": "textarea",
+          "label": "Descrição"
+        },
+        {
+          "id": "skin",
+          "type": "text",
+          "label": "Indicado para",
+          "help": "Separe por vírgulas."
+        },
+        {
+          "id": "link",
+          "type": "url",
+          "label": "Link",
+          "help": "Como uma busca ou uma categoria."
+        },
+        {
+          "id": "tone",
+          "type": "select",
+          "label": "Tom do card",
+          "display": "buttons",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Automático"
+            },
+            {
+              "value": "mint",
+              "label": "Menta"
+            },
+            {
+              "value": "peach",
+              "label": "Pêssego"
+            },
+            {
+              "value": "lilac",
+              "label": "Lavanda"
+            },
+            {
+              "value": "sand",
+              "label": "Areia"
+            }
+          ],
+          "default": "auto"
+        }
+      ],
+      "default": [
+        {
+          "name": "Niacinamida",
+          "benefit": "Controla a oleosidade",
+          "text": "A vitamina B3 equilibra a produção de sebo, uniformiza o tom e fortalece a barreira da pele.",
+          "skin": "Oleosa, Mista, Com manchas",
+          "tone": "auto"
+        },
+        {
+          "name": "Ácido hialurônico",
+          "benefit": "Hidratação profunda",
+          "text": "Atrai e retém água na pele, que fica macia e com viço, sem sensação pesada.",
+          "skin": "Todos os tipos, Seca",
+          "tone": "auto"
+        },
+        {
+          "name": "Vitamina C",
+          "benefit": "Luminosidade",
+          "text": "Antioxidante que clareia manchas, devolve o brilho e reforça a proteção do protetor solar.",
+          "skin": "Opaca, Com manchas",
+          "tone": "auto"
+        },
+        {
+          "name": "Retinol",
+          "benefit": "Renovação",
+          "text": "Acelera a renovação celular, suaviza linhas finas e melhora a textura. Use à noite.",
+          "skin": "Madura, Textura irregular",
+          "tone": "auto"
+        },
+        {
+          "name": "Ácido salicílico",
+          "benefit": "Poros limpos",
+          "text": "Penetra nos poros, remove o excesso de oleosidade e ajuda a prevenir cravos e espinhas.",
+          "skin": "Oleosa, Acneica",
+          "tone": "auto"
+        },
+        {
+          "name": "Ceramidas",
+          "benefit": "Barreira reforçada",
+          "text": "Repõem os lipídios naturais da pele, acalmam e evitam a perda de água.",
+          "skin": "Seca, Sensível",
+          "tone": "auto"
+        }
+      ]
+    },
+    {
+      "id": "layout",
+      "type": "select",
+      "label": "Formato",
+      "group": "Layout",
+      "display": "buttons",
+      "options": [
+        {
+          "value": "grid",
+          "label": "Grade"
+        },
+        {
+          "value": "carousel",
+          "label": "Carrossel"
+        }
+      ],
+      "default": "grid"
+    },
+    {
+      "id": "columns",
+      "type": "number",
+      "label": "Colunas no computador",
+      "group": "Layout",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "id": "spacing",
+      "type": "select",
+      "label": "Espaço acima",
+      "group": "Layout",
+      "display": "buttons",
+      "options": [
+        {
+          "value": "none",
+          "label": "Nenhum"
+        },
+        {
+          "value": "small",
+          "label": "Pequeno"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "large",
+          "label": "Grande"
+        }
+      ],
+      "default": "normal"
+    },
+    {
+      "id": "background",
+      "type": "color",
+      "label": "Cor de fundo",
+      "group": "Cores",
+      "help": "Com uma cor, a seção vira um painel de cantos arredondados."
+    },
+    {
+      "id": "text_color",
+      "type": "color",
+      "label": "Cor do texto",
+      "group": "Cores"
+    }
+  ]
+}

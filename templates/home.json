@@ -5,16 +5,40 @@
       "type": "hero"
     },
     {
+      "id": "skin-types",
+      "type": "skin-types"
+    },
+    {
       "id": "shelf",
       "type": "shelf"
     },
     {
-      "id": "story",
-      "type": "story"
+      "id": "routine",
+      "type": "routine"
     },
     {
-      "id": "perks",
-      "type": "perks"
+      "id": "promo",
+      "type": "promo"
+    },
+    {
+      "id": "ingredients",
+      "type": "ingredients"
+    },
+    {
+      "id": "before-after",
+      "type": "before-after"
+    },
+    {
+      "id": "testimonials",
+      "type": "testimonials"
+    },
+    {
+      "id": "badges",
+      "type": "badges"
+    },
+    {
+      "id": "faq",
+      "type": "faq"
     }
   ]
 }

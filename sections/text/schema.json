@@ -13,9 +13,24 @@
   ],
   "settings": [
     {
+      "id": "eyebrow",
+      "type": "text",
+      "label": "Sobretítulo",
+      "group": "Texto"
+    },
+    {
+      "id": "title",
+      "type": "textarea",
+      "label": "Título",
+      "group": "Texto",
+      "help": "Entre asteriscos, a palavra ganha destaque.",
+      "default": "Cuidado que *respeita* a sua pele"
+    },
+    {
       "id": "text",
       "type": "richtext",
       "label": "Texto",
+      "group": "Texto",
       "default": [
         {
           "type": "paragraph",
@@ -28,11 +43,25 @@
       ]
     },
     {
+      "id": "cta_label",
+      "type": "text",
+      "label": "Texto do botão",
+      "group": "Botões",
+      "help": "Vazio, o botão não aparece."
+    },
+    {
+      "id": "cta_link",
+      "type": "url",
+      "label": "Link do botão",
+      "group": "Botões",
+      "default": "/"
+    },
+    {
       "id": "align",
       "type": "select",
       "label": "Alinhamento",
+      "group": "Layout",
       "display": "buttons",
-      "default": "center",
       "options": [
         {
           "value": "left",
@@ -41,28 +70,55 @@
         {
           "value": "center",
           "label": "Centro"
-        },
-        {
-          "value": "right",
-          "label": "Direita"
         }
-      ]
+      ],
+      "default": "center"
     },
     {
       "id": "narrow",
       "type": "boolean",
       "label": "Largura reduzida",
-      "default": true
+      "default": true,
+      "group": "Layout"
     },
     {
-      "id": "background_color",
+      "id": "spacing",
+      "type": "select",
+      "label": "Espaço acima",
+      "group": "Layout",
+      "display": "buttons",
+      "options": [
+        {
+          "value": "none",
+          "label": "Nenhum"
+        },
+        {
+          "value": "small",
+          "label": "Pequeno"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "large",
+          "label": "Grande"
+        }
+      ],
+      "default": "normal"
+    },
+    {
+      "id": "background",
       "type": "color",
-      "label": "Cor de fundo"
+      "label": "Cor de fundo",
+      "group": "Cores",
+      "help": "Com uma cor, a seção vira um painel de cantos arredondados."
     },
     {
       "id": "text_color",
       "type": "color",
-      "label": "Cor do texto"
+      "label": "Cor do texto",
+      "group": "Cores"
     }
   ]
 }

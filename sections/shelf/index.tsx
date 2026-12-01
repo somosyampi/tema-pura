@@ -1,14 +1,13 @@
-import { ProductGrid } from '@yampi/store-components/product-card'
 import type { CollectionValue } from '@yampi/storefront-core/model'
-import { CARD_LABELS, CARD_SIZES, EXAMPLE_IMAGE, Hint, type Props } from '../../src/shared'
+import type { CSSProperties } from 'react'
+import { Products } from '../../src/card'
+import { Block, EXAMPLE_IMAGE, Hint, SectionHead, type Props } from '../../src/shared'
 
-function Example({ title }: { title: string | null }) {
+function Example({ settings }: Pick<Props, 'settings'>) {
   return (
-    <section className="section">
-      <header className="section-head">
-        <h2>{title || 'Vitrine de coleção'}</h2>
-      </header>
-      <ul className="grid">
+    <Block settings={settings} className="shelf">
+      <SectionHead eyebrow={settings.eyebrow} title={settings.title || 'Vitrine de coleção'} text={settings.text} />
+      <ul className="grid" style={{ '--cols': settings.columns } as CSSProperties}>
         {[1, 2, 3, 4].map((id) => (
           <li key={id} className="card">
             <span className="card-media">
@@ -19,21 +18,19 @@ function Example({ title }: { title: string | null }) {
         ))}
       </ul>
       <Hint>Escolha uma coleção para mostrar os produtos dela.</Hint>
-    </section>
+    </Block>
   )
 }
 
-export default function Shelf({ settings, model, preview }: Props) {
+export default function Shelf({ settings, preview }: Props) {
   const collection = settings.collection as CollectionValue | null
-  if (!collection?.products.length) return preview && <Example title={settings.title} />
+  if (!collection?.products.length) return preview && <Example settings={settings} />
+  const link = settings.link_label ? { label: settings.link_label, href: `/${collection.slug}/l` } : null
 
   return (
-    <section className="section">
-      <header className="section-head">
-        <h2>{settings.title || collection.name}</h2>
-        <a href={`/${collection.slug}/l`}>Ver a coleção</a>
-      </header>
-      <ProductGrid products={collection.products} sizes={CARD_SIZES} quickBuy={model.settings.quick_buy !== false} labels={CARD_LABELS} />
-    </section>
+    <Block settings={settings} className="shelf">
+      <SectionHead eyebrow={settings.eyebrow} title={settings.title || collection.name} text={settings.text} link={link} />
+      <Products products={collection.products.slice(0, settings.limit ?? 8)} columns={settings.columns} mobile={settings.columns_mobile} layout={settings.layout} label={collection.name} />
+    </Block>
   )
 }

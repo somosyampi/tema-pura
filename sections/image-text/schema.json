@@ -1,0 +1,139 @@
+{
+  "name": "Imagem com texto",
+  "icon": "text-banners",
+  "pages": [
+    "home",
+    "product",
+    "listing",
+    "search",
+    "page"
+  ],
+  "settings": [
+    {
+      "id": "eyebrow",
+      "type": "text",
+      "label": "Sobretítulo",
+      "group": "Texto",
+      "default": "Nossa filosofia"
+    },
+    {
+      "id": "title",
+      "type": "textarea",
+      "label": "Título",
+      "group": "Texto",
+      "help": "Entre asteriscos, a palavra ganha destaque.",
+      "default": "Menos é *mais* para a sua pele"
+    },
+    {
+      "id": "text",
+      "type": "richtext",
+      "label": "Texto",
+      "group": "Texto",
+      "default": [
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "text": "Escolhemos cada ingrediente pelo que ele faz pela sua pele, e deixamos de fora o que não faz. O resultado são fórmulas curtas, eficazes e gentis."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "points",
+      "type": "textarea",
+      "label": "Lista de destaques",
+      "group": "Texto",
+      "help": "Um por linha, com um sinal de confirmação.",
+      "default": "Sem parabenos\nSem fragrância\nEmbalagens recicláveis"
+    },
+    {
+      "id": "cta_label",
+      "type": "text",
+      "label": "Texto do botão",
+      "group": "Botões",
+      "help": "Vazio, o botão não aparece.",
+      "default": "Conheça a marca"
+    },
+    {
+      "id": "cta_link",
+      "type": "url",
+      "label": "Link do botão",
+      "group": "Botões",
+      "default": "/"
+    },
+    {
+      "id": "banners",
+      "type": "banners",
+      "label": "Imagens",
+      "group": "Imagem",
+      "max": 2,
+      "help": "Com duas, elas aparecem lado a lado."
+    },
+    {
+      "id": "flip",
+      "type": "boolean",
+      "label": "Imagem à direita",
+      "default": false,
+      "group": "Imagem"
+    },
+    {
+      "id": "shape",
+      "type": "select",
+      "label": "Moldura da imagem",
+      "group": "Imagem",
+      "display": "buttons",
+      "options": [
+        {
+          "value": "round",
+          "label": "Arredondada"
+        },
+        {
+          "value": "arch",
+          "label": "Arco"
+        }
+      ],
+      "default": "round"
+    },
+    {
+      "id": "spacing",
+      "type": "select",
+      "label": "Espaço acima",
+      "group": "Layout",
+      "display": "buttons",
+      "options": [
+        {
+          "value": "none",
+          "label": "Nenhum"
+        },
+        {
+          "value": "small",
+          "label": "Pequeno"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "large",
+          "label": "Grande"
+        }
+      ],
+      "default": "normal"
+    },
+    {
+      "id": "background",
+      "type": "color",
+      "label": "Cor de fundo",
+      "group": "Cores",
+      "help": "Com uma cor, a seção vira um painel de cantos arredondados."
+    },
+    {
+      "id": "text_color",
+      "type": "color",
+      "label": "Cor do texto",
+      "group": "Cores"
+    }
+  ]
+}

@@ -8,31 +8,95 @@
   "static": true,
   "settings": [
     {
+      "id": "logo_position",
+      "type": "select",
+      "label": "Logo",
+      "group": "Layout",
+      "display": "buttons",
+      "options": [
+        {
+          "value": "left",
+          "label": "À esquerda"
+        },
+        {
+          "value": "center",
+          "label": "No centro"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "id": "menu_style",
+      "type": "select",
+      "label": "Menu no computador",
+      "group": "Layout",
+      "display": "buttons",
+      "options": [
+        {
+          "value": "inline",
+          "label": "Na barra"
+        },
+        {
+          "value": "drawer",
+          "label": "Lateral"
+        }
+      ],
+      "default": "inline",
+      "help": "Na barra, as categorias abrem um painel com as subcategorias. No celular, o menu é sempre lateral."
+    },
+    {
+      "id": "sticky",
+      "type": "boolean",
+      "label": "Fixo no topo ao rolar",
+      "default": true,
+      "group": "Layout"
+    },
+    {
       "id": "promotions",
       "type": "boolean",
       "label": "Promoções no menu",
-      "default": true
+      "default": true,
+      "group": "Menu"
+    },
+    {
+      "id": "links",
+      "type": "list",
+      "label": "Links extras",
+      "group": "Menu",
+      "max": 6,
+      "fields": [
+        {
+          "id": "label",
+          "type": "text",
+          "label": "Texto"
+        },
+        {
+          "id": "link",
+          "type": "url",
+          "label": "Link"
+        }
+      ]
     },
     {
       "id": "search_placeholder",
       "type": "text",
       "label": "Texto do campo",
       "group": "Busca",
-      "default": "Buscar"
+      "default": "Buscar produtos"
     },
     {
       "id": "search_complete",
       "type": "boolean",
       "label": "Sugestões enquanto digita",
-      "group": "Busca",
-      "default": true
+      "default": true,
+      "group": "Busca"
     },
     {
       "id": "search_popular",
       "type": "boolean",
       "label": "Mais buscados ao clicar no campo",
-      "group": "Busca",
-      "default": true
+      "default": true,
+      "group": "Busca"
     }
   ]
 }

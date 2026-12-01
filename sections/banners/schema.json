@@ -1,5 +1,5 @@
 {
-  "name": "Banners",
+  "name": "Banners promocionais",
   "icon": "banner",
   "pages": [
     "home",
@@ -19,16 +19,43 @@
       "id": "mosaic",
       "type": "boolean",
       "label": "Mosaico",
-      "default": false
+      "default": false,
+      "help": "O primeiro banner ocupa duas linhas."
     },
     {
       "id": "flip",
       "type": "boolean",
       "label": "Inverter o mosaico",
+      "default": false,
       "visible_if": {
         "mosaic": true
-      },
-      "default": false
+      }
+    },
+    {
+      "id": "spacing",
+      "type": "select",
+      "label": "Espaço acima",
+      "group": "Layout",
+      "display": "buttons",
+      "options": [
+        {
+          "value": "none",
+          "label": "Nenhum"
+        },
+        {
+          "value": "small",
+          "label": "Pequeno"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "large",
+          "label": "Grande"
+        }
+      ],
+      "default": "normal"
     }
   ]
 }

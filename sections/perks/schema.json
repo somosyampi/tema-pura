@@ -16,47 +16,28 @@
       "id": "items",
       "type": "list",
       "label": "Itens",
-      "max": 12,
+      "max": 6,
       "fields": [
         {
           "id": "icon",
           "type": "select",
           "label": "Ícone",
+          "display": "images",
           "options": [
             {
-              "value": "money",
-              "label": "Desconto / Preço",
-              "image": "/icons/money.svg"
-            },
-            {
-              "value": "star-rating",
-              "label": "Favorito / Qualidade",
-              "image": "/icons/star-rating.svg"
-            },
-            {
-              "value": "shipment",
+              "value": "truck",
               "label": "Frete / Entrega",
-              "image": "/icons/shipment.svg"
+              "image": "/icons/truck.svg"
             },
             {
-              "value": "billet",
-              "label": "Pagamento boleto",
-              "image": "/icons/billet.svg"
-            },
-            {
-              "value": "credit-card",
-              "label": "Pagamento cartão",
-              "image": "/icons/credit-card.svg"
+              "value": "card",
+              "label": "Cartão",
+              "image": "/icons/card.svg"
             },
             {
               "value": "pix",
-              "label": "Pagamento pix",
+              "label": "Pix",
               "image": "/icons/pix.svg"
-            },
-            {
-              "value": "clock",
-              "label": "Prazo / Tempo",
-              "image": "/icons/clock.svg"
             },
             {
               "value": "gift",
@@ -64,97 +45,131 @@
               "image": "/icons/gift.svg"
             },
             {
-              "value": "package",
-              "label": "Produto / Embalagem",
-              "image": "/icons/package.svg"
-            },
-            {
               "value": "lock",
               "label": "Segurança",
               "image": "/icons/lock.svg"
             },
             {
-              "value": "support",
-              "label": "Suporte / Atendimento",
-              "image": "/icons/support.svg"
+              "value": "chat",
+              "label": "Atendimento",
+              "image": "/icons/chat.svg"
             },
             {
-              "value": "refresh",
-              "label": "Troca / Devolução",
-              "image": "/icons/refresh.svg"
+              "value": "clock",
+              "label": "Prazo",
+              "image": "/icons/clock.svg"
+            },
+            {
+              "value": "recycle",
+              "label": "Troca / Reciclável",
+              "image": "/icons/recycle.svg"
+            },
+            {
+              "value": "star",
+              "label": "Qualidade",
+              "image": "/icons/star.svg"
+            },
+            {
+              "value": "shield",
+              "label": "Proteção",
+              "image": "/icons/shield.svg"
+            },
+            {
+              "value": "box",
+              "label": "Embalagem",
+              "image": "/icons/box.svg"
+            },
+            {
+              "value": "heart",
+              "label": "Cuidado",
+              "image": "/icons/heart.svg"
+            },
+            {
+              "value": "leaf",
+              "label": "Vegano / Natural",
+              "image": "/icons/leaf.svg"
             }
           ],
-          "display": "images"
+          "default": "truck"
+        },
+        {
+          "id": "title",
+          "type": "text",
+          "label": "Título"
         },
         {
           "id": "text",
-          "type": "richtext",
+          "type": "text",
           "label": "Texto"
         }
       ],
       "default": [
         {
-          "icon": "shipment",
-          "text": [
-            {
-              "type": "paragraph",
-              "children": [
-                {
-                  "text": "Envio rápido e garantido",
-                  "bold": true
-                },
-                {
-                  "text": ", para todo Brasil"
-                }
-              ]
-            }
-          ]
+          "icon": "truck",
+          "title": "Envio para todo o Brasil",
+          "text": "Acompanhe o pedido até a sua casa"
         },
         {
-          "icon": "credit-card",
-          "text": [
-            {
-              "type": "paragraph",
-              "children": [
-                {
-                  "text": "Parcele suas compras",
-                  "bold": true
-                },
-                {
-                  "text": " com cartão de crédito"
-                }
-              ]
-            }
-          ]
+          "icon": "card",
+          "title": "Parcele suas compras",
+          "text": "No cartão de crédito"
+        },
+        {
+          "icon": "pix",
+          "title": "Pague com Pix",
+          "text": "Aprovação na hora"
         },
         {
           "icon": "lock",
-          "text": [
-            {
-              "type": "paragraph",
-              "children": [
-                {
-                  "text": "Loja confiável",
-                  "bold": true
-                },
-                {
-                  "text": " com tecnologia segura"
-                }
-              ]
-            }
-          ]
+          "title": "Compra segura",
+          "text": "Seus dados protegidos"
         }
       ]
     },
     {
       "id": "icon_color",
       "type": "color",
-      "label": "Cor dos ícones"
+      "label": "Cor dos ícones",
+      "group": "Cores"
+    },
+    {
+      "id": "spacing",
+      "type": "select",
+      "label": "Espaço acima",
+      "group": "Layout",
+      "display": "buttons",
+      "options": [
+        {
+          "value": "none",
+          "label": "Nenhum"
+        },
+        {
+          "value": "small",
+          "label": "Pequeno"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "large",
+          "label": "Grande"
+        }
+      ],
+      "default": "normal"
+    },
+    {
+      "id": "background",
+      "type": "color",
+      "label": "Cor de fundo",
+      "group": "Cores",
+      "help": "Com uma cor, a seção vira um painel de cantos arredondados."
     },
     {
       "id": "text_color",
       "type": "color",
-      "label": "Cor do texto"
+      "label": "Cor do texto",
+      "group": "Cores"
     }
   ]
 }
