@@ -8,7 +8,7 @@ export default function Banners({ settings, store, preview }: Props) {
 
   return (
     <Block settings={settings} className="banners">
-      <div className="banners-grid" data-count={banners.length} data-mosaic={settings.mosaic || undefined} data-flip={settings.flip || undefined}>
+      <div className="banners-grid" data-count={banners.length} data-mosaic={(settings.mosaic && banners.length === 3) || undefined} data-flip={settings.flip || undefined}>
         {banners.map((banner) => (
           <Art key={banner.id} banner={banner} storeUrl={store.base_url} sizes={sizes} />
         ))}

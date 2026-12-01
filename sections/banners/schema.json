@@ -20,7 +20,7 @@
       "type": "boolean",
       "label": "Mosaico",
       "default": false,
-      "help": "O primeiro banner ocupa duas linhas."
+      "help": "Com três banners, o primeiro ocupa duas linhas."
     },
     {
       "id": "flip",
