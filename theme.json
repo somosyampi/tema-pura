@@ -9,5 +9,48 @@
     "img": [
       "https://i.ytimg.com"
     ]
+  },
+  "catalog": {
+    "description": "Um tema leve e acolhedor para lojas de skincare, beleza limpa e dermocosméticos, com tons pastel, cantos arredondados e seções feitas para o nicho: rotina em passos, glossário de ativos, compra por tipo de pele, antes e depois e selos.",
+    "highlights": [
+      "Feito para skincare, beleza limpa e dermocosméticos",
+      "Rotina em passos, com os produtos de cada etapa",
+      "Glossário de ingredientes ativos em cards",
+      "Compra por tipo de pele e antes e depois arrastável",
+      "Selos de vegano, cruelty-free e dermatologicamente testado",
+      "Três estilos prontos: Menta, Pêssego e Lavanda",
+      "Cores, fontes, cantos, botões e cards ajustáveis no editor",
+      "Filtros, ordenação e paginação nas categorias e na busca"
+    ],
+    "changes": [
+      "Primeira versão do tema."
+    ],
+    "demo": "https://tema-pura.yampi-store.com",
+    "images": [
+      {
+        "src": "catalogo/inicio-computador.webp",
+        "alt": "Página inicial no computador, com o banner em tons de menta e a compra por tipo de pele"
+      },
+      {
+        "src": "catalogo/inicio-celular.webp",
+        "alt": "Página inicial no celular"
+      },
+      {
+        "src": "catalogo/produto-computador.webp",
+        "alt": "Página de produto no computador, com a galeria ao lado e os selos abaixo do botão"
+      },
+      {
+        "src": "catalogo/produto-celular.webp",
+        "alt": "Página de produto no celular"
+      },
+      {
+        "src": "catalogo/categoria-computador.webp",
+        "alt": "Categoria no computador, com os atalhos para as subcategorias e a ordenação"
+      },
+      {
+        "src": "catalogo/categoria-celular.webp",
+        "alt": "Categoria no celular"
+      }
+    ]
   }
 }
