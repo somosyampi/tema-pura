@@ -9,10 +9,28 @@ const CART = { open_one: 'Abrir sacola, {count} item', open_other: 'Abrir sacola
 
 export default function Header({ settings, store, model }: Props) {
   const links = (settings.links as Settings[]).filter((link) => link.label)
-  const { header_logo, header_menu, header_sticky } = model.settings
+  const theme = model.settings as Settings
+  const style = theme.header_style ?? 'classic'
+  const [first] = model.sections
+  const transparent = theme.header_transparent && model.page === 'home' && first?.type === 'hero' && first.settings.layout !== 'banner'
+  const search = (
+    <SearchBox
+      endpoint={model.searchUrl}
+      storeId={store.id}
+      complete={settings.search_complete !== false}
+      popular={settings.search_popular !== false}
+      labels={settings.search_placeholder ? { placeholder: settings.search_placeholder } : undefined}
+    />
+  )
 
   return (
-    <header className="header" data-logo={header_logo} data-menu={header_menu} data-sticky={header_sticky || undefined}>
+    <header
+      className="header"
+      data-style={style}
+      data-sticky={theme.header_sticky || undefined}
+      data-transparent={transparent || undefined}
+      data-mobile-menu={theme.header_mobile_menu}
+    >
       <div className="bar">
         <button className="icon-button menu-open" popoverTarget="menu" aria-label="Abrir menu">
           <Icon name="menu" />
@@ -84,16 +102,26 @@ export default function Header({ settings, store, model }: Props) {
           )}
         </nav>
 
-        <SearchBox
-          endpoint={model.searchUrl}
-          storeId={store.id}
-          complete={settings.search_complete !== false}
-          popular={settings.search_popular !== false}
-          labels={settings.search_placeholder ? { placeholder: settings.search_placeholder } : undefined}
-        />
+        {style !== 'minimal' && search}
 
-        <CartButton labels={CART} />
+        <div className="tools">
+          {style === 'minimal' && (
+            <button className="icon-button" popoverTarget="busca" aria-label="Abrir a busca">
+              <Icon name="search" />
+            </button>
+          )}
+          <CartButton labels={CART} />
+        </div>
       </div>
+
+      {style === 'minimal' && (
+        <div id="busca" popover="auto" className="search-panel">
+          {search}
+          <button className="icon-button" popoverTarget="busca" popoverTargetAction="hide" aria-label="Fechar a busca">
+            <Icon name="close" />
+          </button>
+        </div>
+      )}
     </header>
   )
 }

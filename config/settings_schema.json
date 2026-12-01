@@ -163,41 +163,27 @@
     "css": "--notice-text"
   },
   {
-    "id": "header_logo",
+    "id": "header_style",
     "type": "select",
-    "label": "Logo",
+    "label": "Estilo",
     "group": "Cabeçalho",
     "display": "buttons",
     "options": [
       {
-        "value": "left",
-        "label": "À esquerda"
+        "value": "classic",
+        "label": "Clássico"
       },
       {
-        "value": "center",
-        "label": "No centro"
-      }
-    ],
-    "default": "left"
-  },
-  {
-    "id": "header_menu",
-    "type": "select",
-    "label": "Menu no computador",
-    "group": "Cabeçalho",
-    "display": "buttons",
-    "options": [
-      {
-        "value": "inline",
-        "label": "Na barra"
+        "value": "centered",
+        "label": "Centralizado"
       },
       {
-        "value": "drawer",
-        "label": "Lateral"
+        "value": "minimal",
+        "label": "Mínimo"
       }
     ],
-    "default": "inline",
-    "help": "Na barra, as categorias abrem um painel com as subcategorias. No celular, o menu é sempre lateral."
+    "default": "classic",
+    "help": "Clássico: logo à esquerda e menu na linha. Centralizado: logo no centro e menu embaixo. Mínimo: menu sempre na gaveta e busca num ícone."
   },
   {
     "id": "header_sticky",
@@ -205,6 +191,32 @@
     "label": "Fixo no topo ao rolar",
     "group": "Cabeçalho",
     "default": true
+  },
+  {
+    "id": "header_transparent",
+    "type": "boolean",
+    "label": "Transparente sobre o banner principal",
+    "group": "Cabeçalho",
+    "default": false,
+    "help": "Na página inicial, quando ela começa pelo banner principal com texto."
+  },
+  {
+    "id": "header_mobile_menu",
+    "type": "select",
+    "label": "Menu no celular",
+    "group": "Cabeçalho",
+    "display": "buttons",
+    "options": [
+      {
+        "value": "drawer",
+        "label": "Gaveta lateral"
+      },
+      {
+        "value": "full",
+        "label": "Tela cheia"
+      }
+    ],
+    "default": "drawer"
   },
   {
     "id": "logo_width",
@@ -616,14 +628,15 @@
       },
       {
         "value": "boxed",
-        "label": "Card com fundo"
+        "label": "Card com botão"
       },
       {
-        "value": "outline",
-        "label": "Card com borda"
+        "value": "editorial",
+        "label": "Editorial"
       }
     ],
-    "default": "tile"
+    "default": "tile",
+    "help": "Foto em bloco: a foto num fundo suave. Card com botão: tudo num card, com o botão de compra embaixo. Editorial: a foto inteira e o nome em destaque."
   },
   {
     "id": "card_hover",
@@ -770,6 +783,118 @@
     "help": "O botão de sacola no card, que adiciona o produto sem abrir a página dele."
   },
   {
+    "id": "product_gallery",
+    "type": "select",
+    "label": "Galeria de fotos",
+    "group": "Página de produto",
+    "display": "buttons",
+    "options": [
+      {
+        "value": "side",
+        "label": "Miniaturas ao lado"
+      },
+      {
+        "value": "below",
+        "label": "Miniaturas embaixo"
+      },
+      {
+        "value": "grid",
+        "label": "Em grade"
+      }
+    ],
+    "default": "side",
+    "help": "No celular, as miniaturas ficam sempre embaixo."
+  },
+  {
+    "id": "product_info",
+    "type": "select",
+    "label": "Descrição e detalhes",
+    "group": "Página de produto",
+    "display": "buttons",
+    "options": [
+      {
+        "value": "accordion",
+        "label": "Em acordeão"
+      },
+      {
+        "value": "tabs",
+        "label": "Em abas"
+      }
+    ],
+    "default": "accordion"
+  },
+  {
+    "id": "listing_filters",
+    "type": "select",
+    "label": "Filtros",
+    "group": "Categorias e busca",
+    "display": "buttons",
+    "options": [
+      {
+        "value": "sidebar",
+        "label": "Na lateral"
+      },
+      {
+        "value": "top",
+        "label": "No topo"
+      },
+      {
+        "value": "drawer",
+        "label": "Num painel"
+      },
+      {
+        "value": "hidden",
+        "label": "Esconder"
+      }
+    ],
+    "default": "sidebar",
+    "help": "No celular, os filtros abrem sempre num painel."
+  },
+  {
+    "id": "listing_columns",
+    "type": "number",
+    "label": "Produtos por linha no computador",
+    "group": "Categorias e busca",
+    "min": 2,
+    "max": 5,
+    "step": 1,
+    "default": 4,
+    "help": "Com os filtros na lateral, no máximo 3."
+  },
+  {
+    "id": "listing_columns_mobile",
+    "type": "number",
+    "label": "Produtos por linha no celular",
+    "group": "Categorias e busca",
+    "min": 1,
+    "max": 2,
+    "step": 1,
+    "default": 2
+  },
+  {
+    "id": "footer_style",
+    "type": "select",
+    "label": "Estilo",
+    "group": "Rodapé",
+    "display": "buttons",
+    "options": [
+      {
+        "value": "columns",
+        "label": "Colunas"
+      },
+      {
+        "value": "minimal",
+        "label": "Mínimo"
+      },
+      {
+        "value": "brand",
+        "label": "Marca grande"
+      }
+    ],
+    "default": "columns",
+    "help": "Colunas: links lado a lado. Mínimo: tudo centralizado numa coluna. Marca grande: o nome da loja em destaque no fim."
+  },
+  {
     "id": "motion",
     "type": "select",
     "label": "Ao rolar a página",
@@ -797,15 +922,19 @@
     "options": [
       {
         "value": "drawer",
-        "label": "Lateral"
+        "label": "Gaveta lateral"
+      },
+      {
+        "value": "modal",
+        "label": "Janela central"
       },
       {
         "value": "dropdown",
-        "label": "Flutuante"
+        "label": "Sob o ícone"
       }
     ],
     "default": "drawer",
-    "help": "Lateral abre de lado, melhor no celular; flutuante desce do ícone da sacola."
+    "help": "A gaveta abre de lado; a janela, no meio da tela; sob o ícone, uma caixa compacta desce da sacola."
   },
   {
     "id": "cart_item_savings",

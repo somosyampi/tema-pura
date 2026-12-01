@@ -5,8 +5,8 @@ import { plural } from '@yampi/store-components/lib/labels'
 import { SORTS, listingHref, type ListingState, type Sort } from '@yampi/store-components/lib/routes'
 import type { Category } from '@yampi/store-components/lib/types'
 import type { ListingPage, Store } from '@yampi/storefront-core/model'
-import type { ReactNode } from 'react'
-import { Products } from './card'
+import { use, type ReactNode } from 'react'
+import { Products, ThemeSettings } from './card'
 import { Icon } from './icons'
 import { pageWindow } from './pagination'
 import type { Settings } from './shared'
@@ -27,6 +27,8 @@ function findCategory(categories: Category[], slug: string) {
 type Props = { store: Store; listing: ListingPage; settings: Settings; empty?: string; after?: ReactNode }
 
 export function ListingView({ store, listing, settings, empty, after }: Props) {
+  const theme = use(ThemeSettings)
+  const filters = theme.listing_filters ?? 'sidebar'
   const { state, base, extra, facets, products, total, pages } = listing
   const href = (next: ListingState) => listingHref(base, next, extra)
   const found = listing.context === 'category' ? findCategory(store.categories, listing.slug) : null
@@ -34,12 +36,12 @@ export function ListingView({ store, listing, settings, empty, after }: Props) {
   const siblings = settings.show_subcategories ? (parent?.children?.data ?? []) : []
   const sorts: [Sort | undefined, string][] = [[undefined, 'Destaques'], ...SORT_KEYS.filter((sort) => settings[`sort_${sort}`] !== false).map((sort): [Sort, string] => [sort, SORTS[sort]])]
   const current = sorts.find(([sort]) => sort === state.sort_by) ?? sorts[0]
-  const shown = settings.filters === 'hidden' ? [] : facets
+  const shown = filters === 'hidden' ? [] : facets
   const filtering = Object.values(state.filters ?? {}).flat().length
-  const sidebar = shown.length > 0 && settings.filters === 'sidebar'
+  const sidebar = shown.length > 0 && filters === 'sidebar'
 
   return (
-    <div className="page listing" data-filters={settings.filters} data-align={settings.title_align}>
+    <div className="page listing" data-filters={filters} data-align={settings.title_align}>
       <header className="listing-head">
         {settings.show_breadcrumbs !== false && <Crumbs trail={found?.parent ? [{ name: found.parent.name, href: `/${found.parent.slug}` }] : []} current={listing.title} siteUrl={listing.siteUrl} />}
         <h1>{listing.title}</h1>
@@ -91,7 +93,7 @@ export function ListingView({ store, listing, settings, empty, after }: Props) {
 
         <div className="listing-main">
           {products.length > 0 ? (
-            <Products products={products} columns={sidebar ? Math.min(settings.columns, 3) : settings.columns} mobile={settings.columns_mobile} eager={2} />
+            <Products products={products} columns={sidebar ? Math.min(theme.listing_columns, 3) : theme.listing_columns} mobile={theme.listing_columns_mobile} eager={2} />
           ) : (
             <p className="empty">{empty || 'Nenhum produto encontrado.'}</p>
           )}

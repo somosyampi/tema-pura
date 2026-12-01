@@ -7,19 +7,61 @@ import { productSchema } from '@yampi/store-components/lib/schema'
 import { ProductView } from '@yampi/store-components/product-view'
 import { Prose } from '@yampi/store-components/prose'
 import { Video } from '@yampi/store-components/video'
+import type { ReactNode } from 'react'
 import { Icon, isIcon } from '../../src/icons'
 import type { Props, Settings } from '../../src/shared'
 
 const PHOTO_SIZES = '(min-width: 900px) 44vw, 92vw'
 const THUMB = { width: 72, height: 72 }
+const TILE = { width: 480, height: 480 }
+
+function Tabs({ panels }: { panels: { title: string; body: ReactNode }[] }) {
+  return (
+    <div className="info-tabs">
+      {panels.map((panel, index) => [
+        <input key={`input-${index}`} type="radio" name="informacoes" id={`informacao-${index}`} defaultChecked={index === 0} />,
+        <label key={`label-${index}`} htmlFor={`informacao-${index}`}>
+          {panel.title}
+        </label>,
+      ])}
+      {panels.map((panel, index) => (
+        <div key={index} className="info-panel">
+          <h2 className="sr-only">{panel.title}</h2>
+          {panel.body}
+        </div>
+      ))}
+    </div>
+  )
+}
 
 export default function ProductMain({ settings, store, model }: Props) {
   if (model.page !== 'product') return null
   const { product, siteUrl } = model
+  const theme = model.settings as Settings
+  const gallery = theme.product_gallery ?? 'side'
   const seals = (settings.seals as Settings[]).filter((seal) => seal.text)
+  const panels = [
+    product.description && { title: settings.description_title || 'Sobre o produto', body: <Prose html={product.description} />, open: settings.description_open },
+    settings.show_specifications && product.specifications && { title: settings.details_title || 'Detalhes', body: <Prose html={product.specifications} /> },
+    settings.show_shipping && {
+      title: 'Entrega e trocas',
+      body: (
+        <div className="prose">
+          <p>O frete e o prazo de entrega são calculados no checkout, a partir do seu CEP.</p>
+          <ul>
+            {store.pages.map((page) => (
+              <li key={page.slug}>
+                <a href={`/atendimento/${page.slug}`}>{page.name}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ),
+    },
+  ].filter((panel): panel is { title: string; body: ReactNode; open?: boolean } => !!panel)
 
   return (
-    <div className="page product-page" data-gallery={settings.gallery}>
+    <div className="page product-page" data-gallery={gallery}>
       <JsonLd
         data={productSchema({
           id: product.id,
@@ -54,7 +96,7 @@ export default function ProductMain({ settings, store, model }: Props) {
         lowStock={settings.low_stock}
         groups={product.groups}
         sizes={PHOTO_SIZES}
-        thumb={THUMB}
+        thumb={gallery === 'grid' ? TILE : THUMB}
         labels={{ add: settings.add_label || 'Adicionar à sacola' }}
       >
         {seals.length > 0 && (
@@ -69,29 +111,14 @@ export default function ProductMain({ settings, store, model }: Props) {
         )}
         {settings.show_kits && product.kits.map((kit) => <KitOffer key={kit.id} kit={kit} labels={{ add: 'Adicionar kit à sacola' }} />)}
         {settings.show_video && product.video && <Video url={product.video} title={`Vídeo de ${product.name}`} sizes={PHOTO_SIZES} />}
-        {product.description && (
-          <Accordion title={settings.description_title || 'Sobre o produto'} open={settings.description_open}>
-            <Prose html={product.description} />
-          </Accordion>
-        )}
-        {settings.show_specifications && product.specifications && (
-          <Accordion title={settings.details_title || 'Detalhes'}>
-            <Prose html={product.specifications} />
-          </Accordion>
-        )}
-        {settings.show_shipping && (
-          <Accordion title="Entrega e trocas">
-            <div className="prose">
-              <p>O frete e o prazo de entrega são calculados no checkout, a partir do seu CEP.</p>
-              <ul>
-                {store.pages.map((page) => (
-                  <li key={page.slug}>
-                    <a href={`/atendimento/${page.slug}`}>{page.name}</a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </Accordion>
+        {theme.product_info === 'tabs' ? (
+          panels.length > 0 && <Tabs panels={panels} />
+        ) : (
+          panels.map((panel) => (
+            <Accordion key={panel.title} title={panel.title} open={panel.open}>
+              {panel.body}
+            </Accordion>
+          ))
         )}
       </ProductView>
     </div>
