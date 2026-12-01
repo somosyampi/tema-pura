@@ -1352,8 +1352,6 @@ body:not(:has(.home)) .notice[data-only-home] {
   flex-direction: column;
   gap: 2px;
   text-align: var(--card-align);
-  content-visibility: auto;
-  contain-intrinsic-size: auto 420px;
 }
 
 .card-link {
@@ -1429,7 +1427,7 @@ body:not(:has(.home)) .notice[data-only-home] {
   border-radius: 999px;
   background: var(--flag-background, var(--bg));
   color: var(--flag-color, var(--text));
-  font: 800 11.5px/1.25 var(--font-body);
+  font: 800 12px/1.25 var(--font-body);
 }
 
 .card-media .flags {
@@ -1444,7 +1442,7 @@ body:not(:has(.home)) .notice[data-only-home] {
 .card-brand {
   display: var(--card-brand);
   color: var(--muted);
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -2943,6 +2941,7 @@ details[open] > summary .toggle {
 .badge-list li {
   display: grid;
   gap: 6px;
+  align-content: start;
   justify-items: center;
   text-align: center;
 }
@@ -2995,7 +2994,7 @@ details[open] > summary .toggle {
   width: 100%;
   height: 100%;
   fill: currentColor;
-  font: 800 9px var(--font-body);
+  font: 800 12px var(--font-body);
   letter-spacing: 0.1em;
 }
 
@@ -4823,8 +4822,6 @@ button.gallery-main:enabled {
   background: var(--footer-bg);
   color: var(--footer-text);
   font-size: 15px;
-  content-visibility: auto;
-  contain-intrinsic-size: auto 420px;
 }
 
 .footer-grid {

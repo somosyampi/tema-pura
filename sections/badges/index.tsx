@@ -9,12 +9,12 @@ const ring = (label: string) => {
 
 function Seal({ item, id }: { item: Settings; id: string }) {
   return (
-    <svg className="seal-ring" viewBox="0 0 120 120" aria-hidden="true">
+    <svg className="seal-ring" viewBox="0 0 160 160" aria-hidden="true">
       <defs>
-        <path id={id} d="M60 60m-47 0a47 47 0 1 1 94 0a47 47 0 1 1-94 0" />
+        <path id={id} d="M80 80m-62.7 0a62.7 62.7 0 1 1 125.4 0a62.7 62.7 0 1 1-125.4 0" />
       </defs>
       <text>
-        <textPath href={`#${id}`} textLength="292" lengthAdjust="spacing">
+        <textPath href={`#${id}`} textLength="390" lengthAdjust="spacing">
           {ring(item.label)}
         </textPath>
       </text>
