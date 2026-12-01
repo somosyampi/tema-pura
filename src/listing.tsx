@@ -9,7 +9,7 @@ import type { ReactNode } from 'react'
 import { Products } from './card'
 import { Icon } from './icons'
 import { pageWindow } from './pagination'
-import { Emphasis, type Settings } from './shared'
+import type { Settings } from './shared'
 import Link from './shims/link'
 
 const SORT_KEYS: Sort[] = ['best_sellers', 'newest', 'rating', 'lowest_price', 'highest_price']
@@ -42,9 +42,7 @@ export function ListingView({ store, listing, settings, empty, after }: Props) {
     <div className="page listing" data-filters={settings.filters} data-align={settings.title_align}>
       <header className="listing-head">
         {settings.show_breadcrumbs !== false && <Crumbs trail={found?.parent ? [{ name: found.parent.name, href: `/${found.parent.slug}` }] : []} current={listing.title} siteUrl={listing.siteUrl} />}
-        <h1>
-          <Emphasis text={listing.title} />
-        </h1>
+        <h1>{listing.title}</h1>
         {settings.show_count !== false && <p className="note">{plural(LABELS.count_one, LABELS.count_other, total)}</p>}
         {parent && siblings.length > 0 && (
           <nav aria-label="Subcategorias" className="chips">

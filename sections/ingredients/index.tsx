@@ -13,7 +13,7 @@ export default function Ingredients({ settings, store }: Props) {
       <ul className={settings.layout === 'carousel' ? 'glossary rail' : 'glossary'} style={{ '--cols': settings.columns } as CSSProperties}>
         {items.map((item, index) => {
           const skin = (item.skin ?? '').split(',').map((part: string) => part.trim()).filter(Boolean)
-          const [first, second] = (item.name as string).split(/\s+/)
+          const [first, second] = (item.name as string).trim().split(/\s+/)
 
           return (
             <li key={index} className="ingredient" data-tone={toneOf(item.tone, index)}>
