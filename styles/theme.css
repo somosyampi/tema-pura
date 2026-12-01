@@ -163,8 +163,7 @@ button {
   outline-offset: -3px;
 }
 
-.sr-only,
-.tabs > section > h2 {
+.sr-only {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -201,8 +200,7 @@ button {
 .options legend,
 .customizations summary,
 .customizations legend,
-.filter summary,
-.tabs > label {
+.filter summary {
   font: 800 12.5px/1.4 var(--font-body);
   letter-spacing: 0.08em;
   text-transform: var(--label-case);
@@ -4232,6 +4230,10 @@ button.gallery-main:enabled {
   margin-bottom: clamp(20px, 3vw, 36px);
 }
 
+.feedback > section + section {
+  margin-top: var(--space);
+}
+
 .combo {
   display: grid;
   gap: 28px;
@@ -4308,51 +4310,6 @@ button.gallery-main:enabled {
 
 .combo-total .button {
   margin-top: 14px;
-}
-
-.tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  justify-content: center;
-}
-
-.tabs > input {
-  position: absolute;
-  opacity: 0;
-}
-
-.tabs > label {
-  padding: 12px 22px;
-  border-radius: 999px;
-  background: var(--surface);
-  color: var(--muted);
-  cursor: pointer;
-}
-
-.tabs > label span {
-  margin-left: 4px;
-  opacity: 0.7;
-}
-
-.tabs > input:checked + label {
-  background: var(--text);
-  color: var(--bg);
-}
-
-.tabs > input:focus-visible + label {
-  outline: 2px solid var(--text);
-  outline-offset: 3px;
-}
-
-.tabs > section {
-  flex: 0 0 100%;
-  padding-top: clamp(28px, 4vw, 48px);
-}
-
-.tab-reviews:not(:checked) ~ .reviews,
-.tab-questions:not(:checked) ~ .questions {
-  display: none;
 }
 
 .reviews-summary {
