@@ -24,9 +24,20 @@ $ yampi theme push -m "Troca o título do banner"
 - **Páginas:** início, categoria e coleção com filtros, ordenação e paginação em links, busca, produto
   (galeria, variações, parcelas, Pix, kits, compre junto, avaliações) e páginas de conteúdo.
 - **Personalização:** cores de cada área (fundo, superfície, texto, acento, botões, bordas, selo de promoção,
-  cabeçalho, rodapé e barra de aviso), fontes, escala e peso dos títulos, largura, espaçamento, cantos, formato
-  dos botões e das fotos, estilo do card de produto e as variantes do cabeçalho. Em cada seção, layout e cores.
-- **Três presets:** Menta (o padrão), Pêssego e Lavanda.
+  cabeçalho, rodapé e barra de aviso), fontes, escala e peso dos títulos, largura, espaçamento, cantos e formato
+  dos botões e das fotos. Em cada seção, layout e cores.
+- **Estilos à escolha:**
+  - cabeçalho clássico, centralizado ou mínimo, fixo ao rolar, transparente sobre o banner principal e com o
+    menu do celular em gaveta ou em tela cheia;
+  - sacola em gaveta lateral, em janela central ou sob o ícone;
+  - rodapé em colunas, mínimo ou com a marca grande;
+  - card de produto com a foto em bloco, com botão ou editorial;
+  - galeria do produto com as miniaturas ao lado, embaixo ou em grade, e as informações em acordeão ou em abas;
+  - filtros da listagem na lateral, no topo ou num painel, com 2 a 5 produtos por linha;
+  - banner principal dividido, com o texto sobre a imagem ou só a arte; categorias em círculos, cards ou botões.
+- **Três presets, que combinam esses estilos:** Menta (o padrão), Pêssego (cabeçalho centralizado e
+  transparente, sacola em janela, galeria em grade com abas, filtros no topo e a marca grande no rodapé) e
+  Lavanda (cabeçalho mínimo, sacola sob o ícone, cards editoriais, cinco por linha e rodapé mínimo).
 
 Num título, a palavra entre asteriscos ganha destaque: `Pele leve, rotina *simples*`.
 

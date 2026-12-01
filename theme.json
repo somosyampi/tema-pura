@@ -18,8 +18,8 @@
       "Glossário de ingredientes ativos em cards",
       "Compra por tipo de pele e antes e depois arrastável",
       "Selos de vegano, cruelty-free e dermatologicamente testado",
-      "Três estilos prontos: Menta, Pêssego e Lavanda",
-      "Cores, fontes, cantos, botões e cards ajustáveis no editor",
+      "Três presets, Menta, Pêssego e Lavanda, com cores e fontes ajustáveis",
+      "Cabeçalho, sacola, rodapé, cards, galeria e filtros em estilos à escolha",
       "Filtros, ordenação e paginação nas categorias e na busca"
     ],
     "changes": [
@@ -37,7 +37,7 @@
       },
       {
         "src": "catalogo/produto-computador.webp",
-        "alt": "Página de produto no computador, com a galeria ao lado e os selos abaixo do botão"
+        "alt": "Página de produto no computador, no preset Pêssego, com o cabeçalho centralizado e as informações em abas"
       },
       {
         "src": "catalogo/produto-celular.webp",
@@ -45,7 +45,7 @@
       },
       {
         "src": "catalogo/categoria-computador.webp",
-        "alt": "Categoria no computador, com os atalhos para as subcategorias e a ordenação"
+        "alt": "Categoria no computador, no preset Lavanda, com o cabeçalho mínimo e cinco cards editoriais por linha"
       },
       {
         "src": "catalogo/categoria-celular.webp",

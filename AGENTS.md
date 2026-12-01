@@ -9,7 +9,9 @@ uso; este arquivo, como trabalhar no tema.
 - `theme.json`: nome, versão (semver), os hosts externos que as seções usam e o `catalog`, com o que o catálogo de
   temas mostra: descrição, destaques, novidades da versão, imagens de `public/catalogo/` e a loja de demonstração.
 - `config/`: as configurações globais (`settings_schema.json`) e os presets Menta, Pêssego e Lavanda. As que têm
-  `css` viram variáveis em `:root`; as outras chegam ao HTML pelo `model.settings`.
+  `css` viram variáveis em `:root`; as outras chegam ao HTML pelo `model.settings`. Os estilos de cabeçalho,
+  sacola, rodapé, card, galeria e filtros moram ali, e não nas seções, porque o preset só leva configurações
+  globais: é assim que ele os combina. O HTML os marca em atributos `data-*`, que o CSS segue.
 - `sections/<nome>/`: o `schema.json`, que é o que o editor mostra, e o `index.tsx`, com o HTML da seção, que
   recebe as `SectionProps` do núcleo.
 - `templates/` e `groups/`: as seções iniciais de cada página, o cabeçalho e o rodapé.
