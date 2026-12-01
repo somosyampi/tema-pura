@@ -21,6 +21,8 @@
     "color_footer_text": "#e9e6f7",
     "color_notice": "#4b3d8f",
     "color_notice_text": "#ffffff",
+    "header_logo": "left",
+    "header_menu": "drawer",
     "font_heading": "\"DM Sans\",\"DM Sans Fallback\",system-ui,sans-serif",
     "heading_scale": 95,
     "heading_weight": 600,

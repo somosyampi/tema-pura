@@ -8,50 +8,6 @@
   "static": true,
   "settings": [
     {
-      "id": "logo_position",
-      "type": "select",
-      "label": "Logo",
-      "group": "Layout",
-      "display": "buttons",
-      "options": [
-        {
-          "value": "left",
-          "label": "À esquerda"
-        },
-        {
-          "value": "center",
-          "label": "No centro"
-        }
-      ],
-      "default": "left"
-    },
-    {
-      "id": "menu_style",
-      "type": "select",
-      "label": "Menu no computador",
-      "group": "Layout",
-      "display": "buttons",
-      "options": [
-        {
-          "value": "inline",
-          "label": "Na barra"
-        },
-        {
-          "value": "drawer",
-          "label": "Lateral"
-        }
-      ],
-      "default": "inline",
-      "help": "Na barra, as categorias abrem um painel com as subcategorias. No celular, o menu é sempre lateral."
-    },
-    {
-      "id": "sticky",
-      "type": "boolean",
-      "label": "Fixo no topo ao rolar",
-      "default": true,
-      "group": "Layout"
-    },
-    {
       "id": "promotions",
       "type": "boolean",
       "label": "Promoções no menu",

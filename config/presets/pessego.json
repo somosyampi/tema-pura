@@ -21,6 +21,8 @@
     "color_footer_text": "#f9e7dd",
     "color_notice": "#3a2620",
     "color_notice_text": "#fbe3d6",
+    "header_logo": "center",
+    "header_menu": "inline",
     "font_heading": "\"Fraunces\",\"Fraunces Fallback\",Georgia,serif",
     "heading_scale": 110,
     "heading_weight": 400,

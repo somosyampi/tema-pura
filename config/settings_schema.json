@@ -163,6 +163,50 @@
     "css": "--notice-text"
   },
   {
+    "id": "header_logo",
+    "type": "select",
+    "label": "Logo",
+    "group": "Cabeçalho",
+    "display": "buttons",
+    "options": [
+      {
+        "value": "left",
+        "label": "À esquerda"
+      },
+      {
+        "value": "center",
+        "label": "No centro"
+      }
+    ],
+    "default": "left"
+  },
+  {
+    "id": "header_menu",
+    "type": "select",
+    "label": "Menu no computador",
+    "group": "Cabeçalho",
+    "display": "buttons",
+    "options": [
+      {
+        "value": "inline",
+        "label": "Na barra"
+      },
+      {
+        "value": "drawer",
+        "label": "Lateral"
+      }
+    ],
+    "default": "inline",
+    "help": "Na barra, as categorias abrem um painel com as subcategorias. No celular, o menu é sempre lateral."
+  },
+  {
+    "id": "header_sticky",
+    "type": "boolean",
+    "label": "Fixo no topo ao rolar",
+    "group": "Cabeçalho",
+    "default": true
+  },
+  {
     "id": "logo_width",
     "type": "number",
     "label": "Largura do logo (px)",

@@ -9,9 +9,10 @@ const CART = { open_one: 'Abrir sacola, {count} item', open_other: 'Abrir sacola
 
 export default function Header({ settings, store, model }: Props) {
   const links = (settings.links as Settings[]).filter((link) => link.label)
+  const { header_logo, header_menu, header_sticky } = model.settings
 
   return (
-    <header className="header" data-logo={settings.logo_position} data-menu={settings.menu_style} data-sticky={settings.sticky || undefined}>
+    <header className="header" data-logo={header_logo} data-menu={header_menu} data-sticky={header_sticky || undefined}>
       <div className="bar">
         <button className="icon-button menu-open" popoverTarget="menu" aria-label="Abrir menu">
           <Icon name="menu" />
