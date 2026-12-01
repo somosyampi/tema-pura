@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<title>Linha calmante para pele sensível</title>
+<link rel="stylesheet" href="banners.css">
+<style>
+  body {
+    background: var(--surface);
+  }
+
+  /* A foto toma a cor da menta pela luminosidade, e as duas camadas somem juntas no fundo. */
+  .arte {
+    inset: 0 0 auto;
+    height: 860px;
+    isolation: isolate;
+    mask-image: linear-gradient(180deg, #000 52%, transparent 98%);
+  }
+
+  .arte > * {
+    position: absolute;
+    inset: 0;
+  }
+
+  .tinta {
+    background: linear-gradient(160deg, #eef8f3, #b3dcc9);
+  }
+
+  .foto {
+    mix-blend-mode: luminosity;
+    opacity: 0.9;
+  }
+
+  .foto img {
+    object-position: 38% 40%;
+  }
+
+  .texto {
+    left: 90px;
+    right: 90px;
+    bottom: 96px;
+  }
+</style>
+<body class="menta secundario">
+  <main class="banner">
+    <div class="arte">
+      <div class="tinta"></div>
+      <div class="foto"><img src="fotos/spa-toalhas.jpg" alt=""></div>
+    </div>
+    <div class="texto">
+      <p class="selo"><svg viewBox="0 0 24 24"><path d="M5 19c.6-7.6 5.6-13 14-14-.6 8.5-6 13.4-14 14Z"/><path d="M5 19l8.5-8.5"/></svg>Linha calmante</p>
+      <h1>Pele sensível em <em>paz</em></h1>
+      <p class="apoio">Babosa, pantenol e centella para acalmar a vermelhidão.</p>
+      <p class="botao">Ver a linha <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></p>
+    </div>
+  </main>
+</body>
+</html>

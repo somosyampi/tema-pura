@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<title>Coleção: ritual da noite</title>
+<link rel="stylesheet" href="banners.css">
+<style>
+  /* Noite: o fundo escuro do rodapé da Lavanda, e a foto tingida de lilás pela luminosidade. */
+  body {
+    background: #26213d;
+    color: #fff;
+  }
+
+  .banner {
+    --accent: #6a5bc0;
+  }
+
+  .tinta {
+    background: linear-gradient(160deg, #8f84c9, #4b3d8f 70%);
+  }
+
+  .foto {
+    mix-blend-mode: luminosity;
+    opacity: 0.92;
+  }
+
+  .sombra {
+    background: linear-gradient(90deg, #26213d 0, #26213d 14%, rgb(38 33 61 / 0.72) 38%, transparent 66%);
+  }
+
+  .selo {
+    background: rgb(255 255 255 / 0.12);
+    color: #ece8fb;
+    box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.25);
+  }
+
+  .apoio {
+    color: #d9d4f2;
+  }
+
+  .preco s,
+  .preco small {
+    color: #bdb5e6;
+  }
+
+  .botao {
+    background: #ece8fb;
+    color: #26213d;
+  }
+
+  @media (min-aspect-ratio: 3/2) {
+    .tinta,
+    .foto { left: 980px; top: 0; width: 1420px; height: 1000px; }
+    .foto img { object-position: 85% 0; }
+    .sombra { left: 980px; top: 0; width: 1420px; height: 1000px; }
+    .texto { left: 150px; top: 50%; translate: 0 -50%; }
+    .celular { display: none; }
+  }
+
+  @media (max-aspect-ratio: 1/1) {
+    .tinta,
+    .foto { left: 0; top: 0; width: 1080px; height: 1440px; }
+    .foto img { object-position: 0 0; }
+    .sombra { inset: 0; background: linear-gradient(0deg, #26213d 0, #26213d 42%, rgb(38 33 61 / 0.75) 56%, transparent 78%); }
+    .texto { left: 80px; right: 80px; bottom: 90px; }
+    .computador { display: none; }
+  }
+</style>
+<body class="lavanda">
+  <main class="banner">
+    <div class="tinta"></div>
+    <div class="foto">
+      <picture>
+        <source media="(max-aspect-ratio: 1/1)" srcset="fotos/spa-pedras-vertical.jpg">
+        <img src="fotos/spa-pedras.jpg" alt="">
+      </picture>
+    </div>
+    <div class="sombra"></div>
+    <div class="texto">
+      <p class="selo"><svg viewBox="0 0 24 24"><path d="M11 3.5c.6 4.4 2.2 6 6.5 6.5-4.3.5-5.9 2.1-6.5 6.5-.6-4.4-2.2-6-6.5-6.5 4.3-.5 5.9-2.1 6.5-6.5Z"/><path d="M18.5 15.5v4.5M16.3 17.8h4.4"/></svg>Nova coleção</p>
+      <h1>Ritual da <em>noite</em></h1>
+      <p class="apoio computador">Retinol encapsulado, óleo de rosa-mosqueta e máscara de dormir. Acorde com a pele renovada.</p>
+      <p class="apoio celular">Retinol, rosa-mosqueta e máscara de dormir: acorde com a pele renovada.</p>
+      <p class="preco">R$ 249,90 <s>R$ 297,70</s></p>
+      <p class="botao">Ver a coleção <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></p>
+    </div>
+  </main>
+</body>
+</html>

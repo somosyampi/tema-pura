@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<title>Frete grátis</title>
+<link rel="stylesheet" href="banners.css">
+<style>
+  /* Duotom: a bolha em cinza, multiplicada sobre o pêssego. */
+  body {
+    background: radial-gradient(circle at 50% 30%, #fdebe2, #f6c8b2 75%);
+  }
+
+  .banner {
+    --accent: #fff6f1;
+  }
+
+  .foto {
+    inset: 0 0 auto;
+    height: 980px;
+    mix-blend-mode: multiply;
+    mask-image: radial-gradient(circle at 50% 44%, #000 34%, transparent 58%);
+  }
+
+  .foto img {
+    object-position: 50% 40%;
+    filter: grayscale(1) contrast(1.15) brightness(1.55);
+  }
+
+  .texto {
+    left: 90px;
+    right: 90px;
+    bottom: 96px;
+    align-items: center;
+    text-align: center;
+  }
+
+  .apoio {
+    max-width: 920px;
+    color: #5e4239;
+  }
+</style>
+<body class="pessego secundario">
+  <main class="banner">
+    <div class="foto"><img src="fotos/bolha.jpg" alt=""></div>
+    <div class="texto">
+      <p class="selo"><svg viewBox="0 0 24 24"><path d="M3 17V7.5a1 1 0 0 1 1-1h9.5V17"/><path d="M13.5 10h4l3 3.5V17h-1.6"/><path d="M8.6 17h6.8"/><circle cx="6.8" cy="17.3" r="1.8"/><circle cx="17.1" cy="17.3" r="1.8"/></svg>Para todo o Brasil</p>
+      <h1>Frete <em>grátis</em></h1>
+      <p class="apoio">Nas compras acima de R$ 199, com amostra grátis em todo pedido.</p>
+      <p class="botao">Comprar agora <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></p>
+    </div>
+  </main>
+</body>
+</html>
