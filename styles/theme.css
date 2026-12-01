@@ -1071,6 +1071,10 @@ body:not(:has(.home)) .notice[data-only-home] {
   width: min(100%, 470px);
 }
 
+.hero[data-layout='split']:not([data-image]) .hero-media {
+  width: min(76%, 470px);
+}
+
 .hero[data-layout='split'][data-image] .hero-media {
   aspect-ratio: 4 / 5;
   overflow: hidden;
@@ -1687,6 +1691,34 @@ body:not(:has(.home)) .notice[data-only-home] {
 
 .aura-small {
   display: none;
+}
+
+.aura-small i:nth-child(1) {
+  inset: 26% 2% 4% 30%;
+  background:
+    radial-gradient(circle at 34% 28%, rgb(255 255 255 / 0.95) 0 6%, transparent 22%),
+    radial-gradient(circle at 40% 35%, color-mix(in srgb, var(--second) 45%, #fff), var(--second) 68%);
+  box-shadow: 0 30px 60px -30px color-mix(in srgb, var(--second) 80%, var(--text));
+}
+
+.aura-small i:nth-child(2) {
+  top: 4%;
+  right: auto;
+  bottom: auto;
+  left: 8%;
+  width: 40%;
+  background:
+    radial-gradient(circle at 34% 30%, rgb(255 255 255 / 0.9) 0 7%, transparent 24%),
+    radial-gradient(circle at 40% 35%, color-mix(in srgb, var(--accent) 55%, #fff), var(--accent) 70%);
+  box-shadow: none;
+}
+
+.aura-small i:nth-child(3) {
+  top: 12%;
+  right: 6%;
+  bottom: auto;
+  left: auto;
+  width: 14%;
 }
 
 @media (min-width: 900px) {
