@@ -7,7 +7,7 @@ const WIDTHS = [96, 256, 384, 640, 828, 1200, 1920]
 const FILL = { position: 'absolute', height: '100%', width: '100%', inset: 0, color: 'transparent' } as const
 
 const resized = (src: string, width: number) => `/_yampi/img?url=${encodeURIComponent(src)}&w=${width}`
-const RESIZABLE = /^https:\/\/(images|images-dev|king-assets)\.yampi\.me\//
+const RESIZABLE = /^https:\/\/[\w-]+\.yampi\.me\//
 
 // Sem `sizes`, o navegador lê os descritores `w` do srcset como se a imagem ocupasse a tela inteira.
 const sizesOf = (sizes: string | undefined, width: Props['width'], fill?: boolean) => sizes ?? (!fill && Number(width) > 0 ? `${Number(width)}px` : undefined)

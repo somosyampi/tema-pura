@@ -6,6 +6,7 @@ import { plain } from '@yampi/store-components/lib/format'
 import { productSchema } from '@yampi/store-components/lib/schema'
 import { ProductView } from '@yampi/store-components/product-view'
 import { Prose } from '@yampi/store-components/prose'
+import { SpendTiers } from '@yampi/store-components/spend-tiers'
 import { Video } from '@yampi/store-components/video'
 import type { ReactNode } from 'react'
 import { Icon, isIcon } from '../../src/icons'
@@ -14,6 +15,8 @@ import type { Props, Settings } from '../../src/shared'
 const PHOTO_SIZES = '(min-width: 900px) 44vw, 92vw'
 const THUMB = { width: 72, height: 72 }
 const TILE = { width: 480, height: 480 }
+
+const cashbackText = (text: string) => text.replaceAll('{percentual}', '{percent}%').replaceAll('{valor}', '{value}').replaceAll('{minimo}', '{min}')
 
 function Tabs({ panels }: { panels: { title: string; body: ReactNode }[] }) {
   return (
@@ -61,7 +64,7 @@ export default function ProductMain({ settings, store, model }: Props) {
   ].filter((panel): panel is { title: string; body: ReactNode; open?: boolean } => !!panel)
 
   return (
-    <div className="page product-page" data-gallery={gallery}>
+    <div className="page product-page" data-gallery={gallery} data-tiers={settings.tiers_style} data-kits={settings.kits_style}>
       <JsonLd
         data={productSchema({
           id: product.id,
@@ -87,17 +90,25 @@ export default function ProductMain({ settings, store, model }: Props) {
         prices={settings.show_installments ? product.prices : { ...product.prices, installments: undefined }}
         variations={product.variations}
         skus={product.skus}
-        tiers={product.tiers}
+        tiers={settings.show_tiers ? product.tiers : []}
         flags={product.flags}
         ratings={settings.show_ratings ? product.rated?.ratings : undefined}
         warranty={settings.show_warranty ? product.warranty : undefined}
         installments={settings.show_installments ? product.installments : undefined}
-        cashbacks={store.cashbacks}
+        cashbacks={settings.show_cashback ? store.cashbacks : []}
+        cashbackFormat={settings.cashback_format}
+        cashbackThreshold={settings.cashback_threshold}
+        cashbackFrom={settings.cashback_from}
         lowStock={settings.low_stock}
         groups={product.groups}
         sizes={PHOTO_SIZES}
         thumb={gallery === 'grid' ? TILE : THUMB}
-        labels={{ add: settings.add_label || 'Adicionar à sacola' }}
+        labels={{
+          add: settings.add_label || 'Adicionar à sacola',
+          ...(settings.tiers_title && { tiers: settings.tiers_title }),
+          ...(settings.cashback_text && { cashback: cashbackText(settings.cashback_text) }),
+          ...(settings.cashback_from_text && { cashbackFrom: cashbackText(settings.cashback_from_text) }),
+        }}
       >
         {seals.length > 0 && (
           <ul className="product-seals">
@@ -109,7 +120,8 @@ export default function ProductMain({ settings, store, model }: Props) {
             ))}
           </ul>
         )}
-        {settings.show_kits && product.kits.map((kit) => <KitOffer key={kit.id} kit={kit} labels={{ add: 'Adicionar kit à sacola' }} />)}
+        {settings.show_spend && product.spend && <SpendTiers tiers={product.spend} labels={{ ...(settings.spend_title && { title: settings.spend_title }), note: settings.spend_note }} />}
+        {settings.show_kits && product.kits.map((kit) => <KitOffer key={kit.id} kit={kit} labels={{ add: 'Adicionar kit à sacola', ...(settings.kits_title && { eyebrow: settings.kits_title }) }} />)}
         {settings.show_video && product.video && <Video url={product.video} title={`Vídeo de ${product.name}`} sizes={PHOTO_SIZES} />}
         {theme.product_info === 'tabs' ? (
           panels.length > 0 && <Tabs panels={panels} />
