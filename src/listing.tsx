@@ -36,7 +36,8 @@ export function ListingView({ store, listing, settings, empty, after }: Props) {
   const siblings = settings.show_subcategories ? (parent?.children?.data ?? []) : []
   const sorts: [Sort | undefined, string][] = [[undefined, 'Destaques'], ...SORT_KEYS.filter((sort) => settings[`sort_${sort}`] !== false).map((sort): [Sort, string] => [sort, SORTS[sort]])]
   const current = (state.sort_by && SORTS[state.sort_by]) || 'Destaques'
-  const shown = filters === 'hidden' ? [] : facets
+  const shown =
+    filters === 'hidden' ? [] : facets.filter(({ param }) => (settings.filter_brands || !param.startsWith('brand')) && (settings.filter_categories || !param.startsWith('categor')))
   const filtering = Object.values(state.filters ?? {}).flat().length
   const sidebar = shown.length > 0 && filters === 'sidebar'
 
@@ -89,7 +90,16 @@ export function ListingView({ store, listing, settings, empty, after }: Props) {
       </div>
 
       <div className="listing-body">
-        <Filters facets={shown} state={state} base={base} extra={extra} total={total} labels={LABELS} />
+        <Filters
+          facets={shown}
+          state={state}
+          base={base}
+          extra={extra}
+          total={total}
+          open={filters === 'top' || settings.filters_open === 'all' ? undefined : Number(settings.filters_open)}
+          exclusive={filters !== 'top' && settings.filters_exclusive}
+          labels={LABELS}
+        />
 
         <div className="listing-main">
           {products.length > 0 ? (
