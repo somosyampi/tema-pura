@@ -4189,6 +4189,11 @@ button.gallery-main:enabled {
   font-weight: 700;
 }
 
+.cashback-from {
+  color: var(--muted);
+  font-weight: 400;
+}
+
 .stock-low {
   margin-top: 14px;
   color: var(--sale-text);
