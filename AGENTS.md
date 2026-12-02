@@ -51,6 +51,34 @@ uso; este arquivo, como trabalhar no tema.
 9. **Fonte nova** vem do Google Fonts só em `woff2`, nos subconjuntos `latin` e `latin-ext`, com a licença no
    README, e entra no `FONTS` do `src/index.tsx`, que pré-carrega a dos títulos e a do texto escolhidas.
 
+## Estilo do tema
+
+- **Segmento:** skincare, beleza limpa e dermocosméticos, para quem compra rotina e ingrediente, não só produto.
+- **Tom:** leve, limpo e acolhedor, em tons pastel. Os textos explicam sem complicar e falam com "você"
+  ("O que cada ingrediente faz pela sua pele, sem complicação"); a palavra do título entre `*asteriscos*` sai em
+  itálico, sobre um marca-texto da cor do acento. Vocabulário do nicho: rotina, ativos, tipo de pele, sacola.
+- **Tipografia:** Fraunces nos títulos, serifa de pontas suaves (`SOFT` 100) no peso 400, que dá calor sem
+  pesar; Nunito no texto, sem serifa e arredondada, a mesma ideia de suavidade. A DM Sans é a opção mais clínica,
+  a do preset Lavanda.
+- **Cores:** `--bg` branco, `--surface` menta clara, `--text` verde bem escuro, `--accent` menta pastel (aviso,
+  marca-texto, chips, números dos passos) e botão escuro (`--btn-bg`). A promoção é suave: `--sale-bg` pêssego com
+  texto ferrugem. `--tone-mint`, `--tone-peach`, `--tone-lilac` e `--tone-sand` colorem os cards dos ativos.
+- **Formas e ritmo:** tudo arredondado: `--radius` de 24px (com `--r-lg`, `--r-md` e `--r-sm` derivados), botão
+  em pílula e sombra macia (`--shadow`). Foto quadrada, inteira e com 8% de respiro, num bloco da cor da
+  superfície (o card "Foto em bloco"); 4 produtos por linha, 2 no celular; seções de 56 a 112px vezes `density`.
+- **Variações:** cabeçalho clássico, centralizado ou mínimo; sacola em gaveta, janela ou sob o ícone; rodapé em
+  colunas, mínimo ou marca grande; card em bloco, com botão ou editorial, com a segunda foto ou zoom ao passar o
+  mouse; galeria ao lado, embaixo ou em grade; filtros na lateral, no topo ou num painel, de 2 a 5 por linha;
+  banner principal dividido, sobre a imagem ou só a arte, com a foto em arco, arredondada ou em círculo;
+  categorias em círculos, cards ou botões.
+- **Presets:** Menta (o padrão), Pêssego (creme e marrom, títulos maiores, cantos de 32px, mais ar, card com botão
+  centrado e cabeçalho centralizado e transparente) e Lavanda (lilás e violeta, DM Sans em 600, cantos de 12px,
+  botão em maiúsculas, mais compacto, card editorial e 5 por linha).
+- **Fotos:** frascos, potes e texturas (creme, gel, sérum) em fundo claro ou pastel e luz difusa; ingredientes in
+  natura; no antes e depois, pele de perto. Sem rosto identificável nem logo de marca.
+- **Evite:** vermelho de liquidação e cor saturada em área grande, canto reto, sombra dura, título em negrito
+  pesado e tom clínico frio ou alarmista ("elimine", "combata").
+
 ## Antes de dar por pronto
 
 - `npm test` e `npm run build`: valida o contrato e compila.
