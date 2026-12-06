@@ -42,7 +42,7 @@ export function ListingView({ store, listing, settings, empty, after }: Props) {
   const sidebar = shown.length > 0 && filters === 'sidebar'
 
   return (
-    <div className="page listing" data-filters={filters} data-align={settings.title_align}>
+    <div data-yampi-listing="" className="page listing" data-filters={filters} data-align={settings.title_align}>
       <header className="listing-head">
         {settings.show_breadcrumbs !== false && <Crumbs trail={found?.parent ? [{ name: found.parent.name, href: `/${found.parent.slug}` }] : []} current={listing.title} siteUrl={listing.siteUrl} />}
         <h1>{listing.title}</h1>
