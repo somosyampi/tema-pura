@@ -5807,3 +5807,127 @@ yampi-section:not(:first-child) .landing-countdown {
     opacity: 0.45;
   }
 }
+
+:root:has(main[data-width='full']) {
+  --max: 100vw;
+}
+
+main[data-width='full'] .prose {
+  max-width: 72ch;
+}
+
+@media (min-width: 900px) {
+  main[data-width='full'] .product {
+    grid-template-columns: minmax(0, 1.4fr) minmax(360px, 1fr);
+  }
+}
+
+@media (min-width: 1200px) {
+  main[data-width='full'] [data-yampi-listing] .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1600px) {
+  main[data-width='full'] [data-yampi-listing] .grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1900px) {
+  main[data-width='full'] [data-yampi-listing] .grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+main[data-width='full'] :is(.hero, .hero-art, .hero-carousel) {
+  width: 100%;
+  margin-top: 0;
+  border-radius: 0;
+}
+
+main[data-width='full'] .block.banners {
+  width: 100%;
+}
+
+main[data-width='full'] .banners-grid :is(picture, .art-link, img) {
+  border-radius: 0;
+}
+
+.product-keys {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.product-keys li {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding: 16px;
+  border-radius: var(--r-md);
+  background: var(--tint);
+}
+
+.product-keys .icon {
+  width: 26px;
+  height: 26px;
+  margin-bottom: 6px;
+  color: var(--text);
+}
+
+.product-keys span {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: var(--label-case);
+}
+
+.product-keys strong {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.product-text {
+  margin: 24px 0 8px;
+}
+
+.product-text .prose {
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.specs {
+  margin: 0 0 20px;
+  font-size: 14px;
+}
+
+.specs div {
+  display: grid;
+  grid-template-columns: minmax(110px, 38%) minmax(0, 1fr);
+  gap: 14px;
+  padding: 10px 14px;
+  border-radius: var(--r-sm);
+}
+
+.specs div:nth-child(odd) {
+  background: var(--surface);
+}
+
+.specs dt {
+  color: var(--muted);
+}
+
+.specs dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.specs-note {
+  margin: -8px 0 20px;
+  color: var(--muted);
+  font-size: 13px;
+}

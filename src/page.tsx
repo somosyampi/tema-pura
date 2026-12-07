@@ -79,7 +79,7 @@ export function Page({ model }: { model: Model }) {
       </a>
       <Site model={model}>
         <Sections model={model} sections={model.groups?.header ?? []} group="header" />
-        <main id="conteudo" className={model.page === 'home' ? 'home' : undefined}>
+        <main id="conteudo" data-width={model.settings.page_layout === 'full' ? 'full' : undefined} className={model.page === 'home' ? 'home' : undefined}>
           {model.page === 'home' && <h1 className="sr-only">{store.name}</h1>}
           {model.page === 'not-found' ? <NotFound /> : <Sections model={model} />}
         </main>

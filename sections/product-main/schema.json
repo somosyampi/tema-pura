@@ -363,6 +363,25 @@
       "default": "Sobre o produto"
     },
     {
+      "id": "info_layout",
+      "type": "select",
+      "label": "Descrição e detalhes",
+      "group": "Conteúdo",
+      "default": "keys",
+      "display": "buttons",
+      "options": [
+        {
+          "value": "keys",
+          "label": "Pontos-chave"
+        },
+        {
+          "value": "standard",
+          "label": "Acordeão ou abas"
+        }
+      ],
+      "help": "Pontos-chave: material, origem e cuidados em destaque, tirados das especificações, com o texto embaixo. Acordeão ou abas: como na configuração do tema."
+    },
+    {
       "id": "description_open",
       "type": "boolean",
       "label": "Descrição aberta",
