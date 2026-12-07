@@ -1,6 +1,6 @@
 {
   "name": "Pura",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "model": 2,
   "hosts": {
     "frame": [
@@ -51,9 +51,7 @@
       "estilos-prontos"
     ],
     "changes": [
-      "Largura da página: contida ou em tela cheia, com banners até a borda e vitrine de 4 a 6 colunas nas telas grandes",
-      "Material, origem e cuidados em destaque com ícones, tirados das especificações, e a descrição embaixo; a opção Acordeão ou abas mantém o layout atual",
-      "Especificações do produto em lista de nome e valor quando o texto do lojista traz esses pares"
+      "O catálogo de temas mostra os segmentos e os recursos do tema, para quem procura um tema filtrar por eles"
     ],
     "demo": "https://tema-pura.yampi-store.com",
     "images": [
