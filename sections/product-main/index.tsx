@@ -3,9 +3,11 @@ import { Crumbs } from '@yampi/store-components/crumbs'
 import { JsonLd } from '@yampi/store-components/json-ld'
 import { KitOffer } from '@yampi/store-components/kit'
 import { plain } from '@yampi/store-components/lib/format'
+import { specs } from '@yampi/store-components/lib/specs'
 import { productSchema } from '@yampi/store-components/lib/schema'
 import { ProductView } from '@yampi/store-components/product-view'
 import { Prose } from '@yampi/store-components/prose'
+import { Specs } from '@yampi/store-components/specs'
 import { SpendTiers } from '@yampi/store-components/spend-tiers'
 import { Video } from '@yampi/store-components/video'
 import type { ReactNode } from 'react'
@@ -15,6 +17,12 @@ import type { Props, Settings } from '../../src/shared'
 export const PHOTO_SIZES = '(min-width: 900px) 44vw, 92vw'
 export const THUMB = { width: 72, height: 72 }
 export const TILE = { width: 480, height: 480 }
+
+const KEYS = [
+  { icon: 'molecule', pattern: /material|composi|ingrediente|ativo|tecido/i },
+  { icon: 'leaf', pattern: /origem|proced|fabrica/i },
+  { icon: 'drop', pattern: /cuidado|uso|aplica|conserva/i },
+] as const
 
 const cashbackText = (text: string) => text.replaceAll('{percentual}', '{percent}%').replaceAll('{valor}', '{value}').replaceAll('{minimo}', '{min}')
 
@@ -43,9 +51,15 @@ export default function ProductMain({ settings, store, model }: Props) {
   const theme = model.settings as Settings
   const gallery = theme.product_gallery ?? 'side'
   const seals = (settings.seals as Settings[]).filter((seal) => seal.text)
+  const keyed = settings.info_layout !== 'standard'
+  const rows: [string, string][] = (settings.show_specifications && specs(product.specifications)?.rows) || []
+  const keys = KEYS.flatMap(({ icon, pattern }) => {
+    const row = rows.find(([name]) => pattern.test(name))
+    return row ? [{ icon, name: row[0], value: row[1] }] : []
+  })
   const panels = [
     product.description && { title: settings.description_title || 'Sobre o produto', body: <Prose html={product.description} />, open: settings.description_open },
-    settings.show_specifications && product.specifications && { title: settings.details_title || 'Detalhes', body: <Prose html={product.specifications} /> },
+    settings.show_specifications && product.specifications && { title: settings.details_title || 'Detalhes', body: <Specs html={product.specifications} /> },
     settings.show_shipping && {
       title: 'Entrega e trocas',
       body: (
@@ -123,7 +137,31 @@ export default function ProductMain({ settings, store, model }: Props) {
         {settings.show_spend && product.spend && <SpendTiers tiers={product.spend} labels={{ ...(settings.spend_title && { title: settings.spend_title }), note: settings.spend_note }} />}
         {settings.show_kits && product.kits.map((kit) => <KitOffer key={kit.id} kit={kit} labels={{ add: 'Adicionar kit à sacola', ...(settings.kits_title && { eyebrow: settings.kits_title }) }} />)}
         {settings.show_video && product.video && <Video url={product.video} title={`Vídeo de ${product.name}`} sizes={PHOTO_SIZES} />}
-        {theme.product_info === 'tabs' ? (
+        {keyed ? (
+          <>
+            {keys.length > 0 && (
+              <ul className="product-keys">
+                {keys.map((key) => (
+                  <li key={key.name}>
+                    <Icon name={key.icon} />
+                    <span>{key.name}</span>
+                    <strong>{key.value}</strong>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {product.description && (
+              <div className="product-text">
+                <Prose html={product.description} />
+              </div>
+            )}
+            {panels.slice(product.description ? 1 : 0).map((panel) => (
+              <Accordion key={panel.title} title={panel.title}>
+                {panel.body}
+              </Accordion>
+            ))}
+          </>
+        ) : theme.product_info === 'tabs' ? (
           panels.length > 0 && <Tabs panels={panels} />
         ) : (
           panels.map((panel) => (
