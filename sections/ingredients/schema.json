@@ -1,6 +1,6 @@
 {
   "name": "Ingredientes ativos",
-  "icon": "flask",
+  "icon": "lab-test",
   "pages": [
     "home",
     "product",
