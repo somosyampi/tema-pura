@@ -1,4 +1,4 @@
-import type { CardProduct } from '@yampi/store-components/lib/types'
+import type { CardProduct } from '@useyampi/store-components/lib/types'
 import { Products } from '../../src/card'
 import { Actions, Block, Emphasis, Hint, type Props } from '../../src/shared'
 

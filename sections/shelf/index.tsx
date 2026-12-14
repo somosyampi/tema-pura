@@ -1,4 +1,4 @@
-import type { CollectionValue } from '@yampi/storefront-core/model'
+import type { CollectionValue } from '@useyampi/storefront-core/model'
 import type { CSSProperties } from 'react'
 import { Products } from '../../src/card'
 import { Block, EXAMPLE_IMAGE, Hint, SectionHead, type Props } from '../../src/shared'
