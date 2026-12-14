@@ -1,4 +1,4 @@
-import type { CategoryValue } from '@yampi/storefront-core/model'
+import type { CategoryValue } from '@useyampi/storefront-core/model'
 import { Icon, isIcon } from '../../src/icons'
 import { Block, Emphasis, route, type Props, type Settings } from '../../src/shared'
 import Link from '../../src/shims/link'
